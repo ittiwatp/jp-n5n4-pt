@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ฝึกภาษาญี่ปุ่น N5–N4</title>
+<meta name="claude:search" content="Japanese language study app for JLPT N5 and N4 learners with Thai explanations. A daily 15 minute plan with a streak and weekly rest day, spaced-review flashcards for vocabulary and kanji, grammar, reading, listening, numbers drills, a mistakes list and a travel readiness meter. Works on phone and desktop; styled like a clean flashcard study app.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5F9;--card:#fff;--ink:#14213D;--mut:#5b6784;--ac:#2D4A8A;--acx:#fff;--st:#C8372D;--ok:#2E7D5B;--bad:#B3261E;--line:#d3dae8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10162B;--card:#1A2340;--ink:#E8ECF6;--mut:#9AA6C4;--ac:#8FA8E8;--acx:#10162B;--st:#E5655B;--ok:#5FBF93;--bad:#F2877F;--line:#2C3862;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10162B;--card:#1A2340;--ink:#E8ECF6;--mut:#9AA6C4;--ac:#8FA8E8;--acx:#10162B;--st:#E5655B;--ok:#5FBF93;--bad:#F2877F;--line:#2C3862;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+h1{font-size:20px;margin:0;font-weight:600}
+.cnt{color:var(--mut);font-size:14px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding-bottom:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+nav button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:1.3;font-size:12.5px;padding:9px 0;border:1px solid var(--line);background:var(--card);border-radius:10px}
+nav button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.seg{display:flex;gap:6px;margin:12px 0}
+.seg button{padding:6px 14px;border:1px solid var(--line);background:none;border-radius:99px;font-size:15px}
+.seg button.on{border-color:var(--ac);color:var(--ac);font-weight:600}
+.sub{color:var(--mut);font-size:14px;margin:8px 0}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-height:230px;padding:28px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:center}
+.card::after{content:"覚";position:absolute;top:10px;right:10px;width:26px;height:26px;display:grid;place-items:center;background:var(--st);color:#fff;border-radius:4px;font:600 15px "Noto Serif JP",serif}
+.jp{font:600 56px/1.2 "Noto Serif JP","Hiragino Mincho ProN",serif}
+.back{font-size:19px}
+.back b{display:block;font-size:24px}
+.row{display:flex;gap:8px;margin-top:12px}
+.row button,.go{flex:1;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:10px}
+.row .ok{background:var(--ok);color:var(--acx);border-color:var(--ok)}
+.go{background:var(--ac);color:var(--acx);border-color:var(--ac);width:100%;margin-top:12px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:8px 0;white-space:pre-line}
+.big{font:600 40px/1.3 "Noto Serif JP",serif;display:block;text-align:center;white-space:normal}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{padding:12px 14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:18px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.fb{margin-top:10px;padding:10px 12px;border-left:4px solid var(--st);background:var(--card);border-radius:6px}
+.list button{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+details{color:var(--mut);font-size:15px;margin-top:8px}
+.ctr{text-align:center}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;padding:4px 0;font-size:13px}.go.alt{background:var(--card);color:var(--ink);border-color:var(--line)}.kbh{display:none}@media (hover:hover) and (pointer:fine){.kbh{display:inline}}ruby{ruby-position:over}rt{font:400 .32em Sarabun,sans-serif;color:var(--mut);letter-spacing:.05em}body.nofg ruby.t rt{display:none}.tg{padding:6px 14px;border:1px solid var(--line);background:none;border-radius:99px;font-size:15px}.vs{margin:10px 0;font-size:15px;color:var(--mut)}.vs summary{cursor:pointer;padding:4px 0}.vs label{display:flex;gap:8px;align-items:center;margin:6px 0}.vs select{flex:1;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}.lv{display:inline-block;font:600 12px/1.5 Sarabun,sans-serif;padding:0 8px;border-radius:99px;border:1px solid currentColor;vertical-align:middle}.lv.n5{color:var(--ok)}.lv.n4{color:var(--ac)}.card .lv{position:absolute;top:12px;left:12px}.lv.nx{color:var(--mut)}.sk{font:600 56px/1.1 "Noto Serif JP",serif;color:var(--st)}.dots{display:flex;justify-content:center;gap:8px;margin:10px 0}.dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-size:12px;color:var(--mut)}.dot.on{background:var(--ok);border-color:var(--ok);color:var(--acx)}.dot.now{outline:2px solid var(--ac);outline-offset:2px}.step{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}.step .go{width:auto;flex:none;margin:0;padding:8px 18px}.step.ok .go{background:var(--card);color:var(--ink);border-color:var(--line)}.mt{margin:10px 0}.mh{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;z-index:9;max-width:90vw;text-align:center}.toast[hidden]{display:none}.tiny{color:var(--mut);font-size:13px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b4a8b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap">
+  <header><h1>ฝึกภาษาญี่ปุ่น N5–N4</h1><span class="cnt" id="cnt"></span></header>
+  <nav id="nav"></nav>
+  <details class="vs" id="vs"></details>
+  <div id="sw"></div>
+  <main id="m"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <p class="tiny"><button id="rst" class="lnk">ล้างข้อมูลความคืบหน้า</button><br>ปุ่มฟังเสียงใช้เสียงภาษาญี่ปุ่นของเครื่อง หากไม่มีเสียง ให้เปิดหรือดาวน์โหลดเสียงภาษาญี่ปุ่นในการตั้งค่าระบบ<br>ระดับ N5/N4 อ้างอิงรายการที่ใช้กันทั่วไป เพราะ JLPT ไม่ได้ประกาศรายการอย่างเป็นทางการ จึงอาจต่างจากแหล่งอื่นเล็กน้อย</p>
+</div>
+<script>
+const VRAW=`T|駅|えき|สถานี|5
+T|電車|でんしゃ|รถไฟ|5
+T|切符|きっぷ|ตั๋ว|5
+T|飛行機|ひこうき|เครื่องบิน|5
+T|空港|くうこう|สนามบิน|4
+T|バス|バス|รถบัส|5
+T|タクシー|タクシー|แท็กซี่|5
+T|地下鉄|ちかてつ|รถไฟใต้ดิน|5
+T|乗る|のる|ขึ้น (พาหนะ)|5
+T|降りる|おりる|ลง (จากพาหนะ)|5
+T|乗り換える|のりかえる|เปลี่ยนสาย / ต่อรถ|4
+T|出口|でぐち|ทางออก|5
+T|入口|いりぐち|ทางเข้า|5
+T|パスポート|パスポート|หนังสือเดินทาง|x
+T|荷物|にもつ|สัมภาระ|4
+T|旅行|りょこう|การท่องเที่ยว|4
+T|道|みち|ทาง / ถนน|4
+T|地図|ちず|แผนที่|4
+T|右|みぎ|ขวา|5
+T|左|ひだり|ซ้าย|5
+T|まっすぐ|まっすぐ|ตรงไป|5
+T|近い|ちかい|ใกล้|5
+T|遠い|とおい|ไกล|5
+T|曲がる|まがる|เลี้ยว|5
+T|渡る|わたる|ข้าม|4
+T|交差点|こうさてん|สี่แยก|5
+T|信号|しんごう|ไฟจราจร|5
+H|ホテル|ホテル|โรงแรม|5
+H|部屋|へや|ห้อง|5
+H|鍵|かぎ|กุญแจ|4
+H|予約|よやく|การจอง|4
+H|泊まる|とまる|พักค้างคืน|4
+H|お風呂|おふろ|อ่างอาบน้ำ|5
+H|朝ご飯|あさごはん|อาหารเช้า|5
+H|受付|うけつけ|แผนกต้อนรับ|4
+H|チェックイン|チェックイン|เช็กอิน|x
+H|静か|しずか|เงียบสงบ|5
+H|広い|ひろい|กว้าง|5
+H|狭い|せまい|แคบ|5
+H|暑い|あつい|ร้อน (อากาศ)|5
+H|寒い|さむい|หนาว|5
+H|トイレ|トイレ|ห้องน้ำ|5
+H|エアコン|エアコン|เครื่องปรับอากาศ|x
+R|ご飯|ごはん|ข้าว / อาหาร|5
+R|お茶|おちゃ|ชา|5
+R|水|みず|น้ำ|5
+R|おいしい|おいしい|อร่อย|5
+R|食べる|たべる|กิน|5
+R|飲む|のむ|ดื่ม|5
+R|メニュー|メニュー|เมนู|x
+R|肉|にく|เนื้อสัตว์|5
+R|魚|さかな|ปลา|5
+R|野菜|やさい|ผัก|5
+R|卵|たまご|ไข่|5
+R|牛乳|ぎゅうにゅう|นมวัว|5
+R|ビール|ビール|เบียร์|5
+R|コーヒー|コーヒー|กาแฟ|5
+R|昼ご飯|ひるごはん|อาหารกลางวัน|5
+R|晩ご飯|ばんごはん|อาหารเย็น|5
+R|辛い|からい|เผ็ด|5
+R|甘い|あまい|หวาน|4
+R|お腹|おなか|ท้อง|4
+R|飲み物|のみもの|เครื่องดื่ม|4
+R|食べ物|たべもの|อาหาร (สิ่งที่กิน)|4
+R|お箸|おはし|ตะเกียบ|5
+R|お皿|おさら|จาน|4
+S|いくら|いくら|เท่าไหร่|5
+S|お金|おかね|เงิน|5
+S|高い|たかい|แพง / สูง|5
+S|安い|やすい|ถูก|5
+S|買う|かう|ซื้อ|5
+S|店|みせ|ร้าน|5
+S|売る|うる|ขาย|4
+S|袋|ふくろ|ถุง|4
+S|財布|さいふ|กระเป๋าสตางค์|4
+S|円|えん|เยน|5
+S|千|せん|พัน|5
+S|万|まん|หมื่น|5
+S|色|いろ|สี|4
+S|服|ふく|เสื้อผ้า|5
+S|靴|くつ|รองเท้า|5
+S|大きい|おおきい|ใหญ่|5
+S|小さい|ちいさい|เล็ก|5
+S|カード|カード|บัตร|4
+S|全部|ぜんぶ|ทั้งหมด|5
+S|お土産|おみやげ|ของฝาก|4
+S|割引|わりびき|ส่วนลด|x
+E|病院|びょういん|โรงพยาบาล|5
+E|薬|くすり|ยา|5
+E|医者|いしゃ|หมอ|5
+E|頭|あたま|ศีรษะ|5
+E|痛い|いたい|เจ็บ / ปวด|4
+E|熱|ねつ|ไข้|4
+E|風邪|かぜ|ไข้หวัด|4
+E|警察|けいさつ|ตำรวจ|4
+E|困る|こまる|ลำบาก / เดือดร้อน|4
+E|忘れる|わすれる|ลืม|4
+E|なくす|なくす|ทำหาย|4
+E|危ない|あぶない|อันตราย|4
+E|大丈夫|だいじょうぶ|ไม่เป็นไร / โอเค|5
+E|地震|じしん|แผ่นดินไหว|4
+E|助ける|たすける|ช่วย|x
+G|今日|きょう|วันนี้|5
+G|明日|あした|พรุ่งนี้|5
+G|昨日|きのう|เมื่อวาน|5
+G|今|いま|ตอนนี้|5
+G|何時|なんじ|กี่โมง|5
+G|朝|あさ|เช้า|5
+G|夜|よる|กลางคืน|5
+G|友達|ともだち|เพื่อน|5
+G|家族|かぞく|ครอบครัว|5
+G|名前|なまえ|ชื่อ|5
+G|電話|でんわ|โทรศัพท์|5
+G|写真|しゃしん|รูปถ่าย|5
+G|天気|てんき|อากาศ|5
+G|雨|あめ|ฝน|5
+G|行く|いく|ไป|5
+G|来る|くる|มา|5
+G|見る|みる|ดู|5
+G|待つ|まつ|รอ|5
+G|教える|おしえる|สอน / บอก|5
+G|借りる|かりる|ยืม|5
+G|聞く|きく|ฟัง / ถาม|5
+G|話す|はなす|พูด|5
+G|分かる|わかる|เข้าใจ|5
+G|使う|つかう|ใช้|5
+G|持つ|もつ|ถือ / มี|5
+G|帰る|かえる|กลับ|5
+G|入る|はいる|เข้า|5
+G|出る|でる|ออก|5
+G|休み|やすみ|วันหยุด / การพัก|5
+G|楽しい|たのしい|สนุก|5
+G|難しい|むずかしい|ยาก|5
+G|忙しい|いそがしい|ยุ่ง|5
+G|新しい|あたらしい|ใหม่|5
+G|古い|ふるい|เก่า|5
+G|手伝う|てつだう|ช่วยทำ|4
+G|始まる|はじまる|เริ่ม|4
+G|終わる|おわる|จบ|4
+G|開ける|あける|เปิด|4
+G|閉める|しめる|ปิด|4`;
+const KRAW=`日|ニチ / ひ|วัน, ดวงอาทิตย์|今日|5
+月|ゲツ / つき|เดือน, ดวงจันทร์|月曜日|5
+水|スイ / みず|น้ำ|水曜日|5
+火|カ / ひ|ไฟ|火曜日|5
+木|モク / き|ต้นไม้|木曜日|5
+金|キン / かね|ทอง, เงิน|お金|5
+土|ド / つち|ดิน|土曜日|5
+人|ジン / ひと|คน|日本人|5
+大|ダイ / おおきい|ใหญ่|大きい|5
+小|ショウ / ちいさい|เล็ก|小さい|5
+上|ジョウ / うえ|บน|上|5
+下|カ / した|ล่าง|下|5
+中|チュウ / なか|ข้างใน, กลาง|中|5
+駅|エキ|สถานี|駅|4
+車|シャ / くるま|รถ|電車|5
+食|ショク / たべる|กิน|食べる|5
+飲|イン / のむ|ดื่ม|飲む|4
+見|ケン / みる|ดู|見る|5
+行|コウ / いく|ไป|行く|5
+来|ライ / くる|มา|来る|5
+出|シュツ / でる|ออก|出口|5
+入|ニュウ / はいる|เข้า|入口|5
+右|ウ / みぎ|ขวา|右|5
+左|サ / ひだり|ซ้าย|左|5
+高|コウ / たかい|สูง, แพง|高い|5
+安|アン / やすい|ถูก, สงบ|安い|4
+店|テン / みせ|ร้าน|店|4
+学|ガク / まなぶ|เรียน|学生|5
+年|ネン / とし|ปี|今年|5
+今|コン / いま|ตอนนี้|今|5
+何|カ / なに, なん|อะไร|何時|5
+時|ジ / とき|เวลา, โมง|時間|5
+分|ブン・フン / わかる|นาที, แยก|十分|5
+半|ハン|ครึ่ง|半分|5
+前|ゼン / まえ|ก่อน, ข้างหน้า|午前|5
+後|ゴ / あと, うしろ|หลัง, ข้างหลัง|午後|5
+午|ゴ|เที่ยงวัน|午前|5
+本|ホン / もと|หนังสือ, ต้นฉบับ|日本|5
+国|コク / くに|ประเทศ|外国|5
+外|ガイ / そと|ข้างนอก|外国|5
+男|ダン / おとこ|ผู้ชาย|男の人|5
+女|ジョ / おんな|ผู้หญิง|女の人|5
+子|シ / こ|เด็ก, ลูก|子ども|5
+父|フ / ちち|พ่อ|お父さん|5
+母|ボ / はは|แม่|お母さん|5
+友|ユウ / とも|เพื่อน|友達|5
+先|セン / さき|ก่อน, ล่วงหน้า|先生|5
+生|セイ / うまれる|เกิด, ชีวิต|学生|5
+名|メイ / な|ชื่อ|名前|5
+話|ワ / はなす|พูด, คุย|電話|5
+読|ドク / よむ|อ่าน|読む|5
+書|ショ / かく|เขียน|書く|5
+聞|ブン / きく|ฟัง, ถาม|聞く|5
+買|バイ / かう|ซื้อ|買う|5
+休|キュウ / やすむ|พัก, หยุด|休み|5
+白|ハク / しろい|สีขาว|白い|5
+天|テン|ท้องฟ้า|天気|5
+気|キ|จิตใจ, บรรยากาศ|元気|5
+雨|ウ / あめ|ฝน|雨|5
+山|サン / やま|ภูเขา|山|5
+川|セン / かわ|แม่น้ำ|川|5
+電|デン|ไฟฟ้า|電話|5
+校|コウ|โรงเรียน|学校|5
+長|チョウ / ながい|ยาว|長い|5
+東|トウ / ひがし|ทิศตะวันออก|東京|5
+西|セイ / にし|ทิศตะวันตก|西|5
+南|ナン / みなみ|ทิศใต้|南|5
+北|ホク / きた|ทิศเหนือ|北|5
+目|モク / め|ตา|目|5
+口|コウ / くち|ปาก|出口|5
+手|シュ / て|มือ|手|5
+千|セン / ち|หนึ่งพัน|三千円|5
+万|マン|หนึ่งหมื่น|一万円|5
+円|エン|เยน (สกุลเงิน)|百円|5
+院|イン|สถาบัน, โรงพยาบาล|病院|4
+病|ビョウ / やまい|ป่วย|病院|4
+薬|ヤク / くすり|ยา|薬|4
+医|イ|การแพทย์|医者|4
+道|ドウ / みち|ทาง, ถนน|道|4
+近|キン / ちかい|ใกล้|近い|4
+遠|エン / とおい|ไกล|遠い|4
+地|チ|พื้นที่, แผ่นดิน|地図|4
+図|ズ|แผนผัง, รูป|地図|4
+旅|リョ / たび|เดินทาง|旅行|4
+歩|ホ / あるく|เดิน|歩く|4
+走|ソウ / はしる|วิ่ง|走る|4
+乗|ジョウ / のる|ขึ้น (พาหนะ)|乗る|4
+持|ジ / もつ|ถือ, มี|持つ|4
+待|タイ / まつ|รอ|待つ|4
+使|シ / つかう|ใช้|使う|4
+多|タ / おおい|มาก|多い|4
+少|ショウ / すくない|น้อย|少ない|4
+思|シ / おもう|คิด|思う|4
+言|ゲン / いう|กล่าว, พูด|言う|4
+教|キョウ / おしえる|สอน|教える|4
+知|チ / しる|รู้|知る|4`;
+const rk=v=>v=="5"?0:v=="x"?1:2;
+const V=[],LV={},CAT={};
+VRAW.split("\n").forEach(l=>{const [c,w,r,m,v]=l.split("|");V.push([w,r,m]);LV[w]=v;CAT[w]=c});
+V.sort((a,b)=>rk(LV[a[0]])-rk(LV[b[0]]));
+const K=[],LVK={};
+KRAW.split("\n").forEach(l=>{const [k,r,m,ex,v]=l.split("|");K.push([k,r,m,ex]);LVK[k]=v});
+K.sort((a,b)=>rk(LVK[a[0]])-rk(LVK[b[0]]));
+const G=[["わたし＿＿ 学生{がくせい}です。",["は","を","に"],0,"は บอกหัวข้อของประโยค (ฉัน〜เป็น〜)",5],
+["水{みず}＿＿ 飲{の}みます。",["が","を","で"],1,"を ตามหลังสิ่งที่ถูกกระทำ (ดื่มน้ำ)",5],
+["駅{えき}＿＿ 行{い}きます。",["に","を","で"],0,"に (หรือ へ) บอกจุดหมายปลายทาง",5],
+["バス＿＿ 学校{がっこう}に行{い}きます。",["を","に","で"],2,"で บอกวิธีหรือเครื่องมือ (ไปด้วยรถบัส)",5],
+["きのう、映画{えいが}を＿＿。",["見{み}ます","見{み}ました","見{み}ません"],1,"อดีตสุภาพใช้ 〜ました",5],
+["このかばんは＿＿ です。（ไม่แพง）",["高{たか}くない","高{たか}いない","高{たか}くなかった"],0,"คุณศัพท์ -い ปฏิเสธ: ตัด い เติม くない",5],
+["写真{しゃしん}を撮{と}っ＿＿ もいいですか。",["て","た","ない"],0,"〜てもいいですか = ขออนุญาตทำ〜ได้ไหม",5],
+["ここに名前{なまえ}を書{か}い＿＿ ください。",["た","て","ない"],1,"〜てください = กรุณาทำ〜",5],
+["日本{にほん}に行{い}き＿＿ です。",["たい","ます","ない"],0,"〜たい = อยากทำ〜",5],
+["いま、電話{でんわ}し＿＿ います。",["て","た","ない"],0,"〜ています = กำลังทำ〜อยู่",5],
+["寿司{すし}を食{た}べた＿＿ があります。",["こと","もの","の"],0,"〜たことがあります = เคยทำ〜",4],
+["雨{あめ}が降{ふ}る＿＿、傘{かさ}を持{も}って行{い}きます。",["から","でも","より"],0,"から ในที่นี้แปลว่า เพราะ / ดังนั้น",5],
+["これは私{わたし}＿＿ 本{ほん}です。",["の","を","に"],0,"の บอกความเป็นเจ้าของ (หนังสือของฉัน)",5],
+["テーブルの上{うえ}＿＿ 猫{ねこ}がいます。",["に","を","で"],0,"に บอกที่อยู่ของสิ่งมีชีวิตหรือสิ่งของ ใช้กับ います / あります",5],
+["友達{ともだち}＿＿ 会{あ}いました。",["に","を","が"],0,"会{あ}う (พบ) ใช้ に ตามหลังคนที่พบ",5],
+["昨日{きのう}の映画{えいが}は おもしろ＿＿ です。",["かった","い","くない"],0,"คุณศัพท์ -い อดีต: ตัด い เติม かった (おもしろかったです)",5],
+["あの店{みせ}は 静{しず}か＿＿ 。（ไม่เงียบ）",["じゃありません","くないです","じゃなかったです"],0,"คุณศัพท์ -な ปฏิเสธ: 〜じゃありません",5],
+["ここで写真{しゃしん}を撮{と}ら＿＿ ください。",["ないで","なくて","ません"],0,"〜ないでください = กรุณาอย่าทำ〜",5],
+["いっしょに 行{い}き＿＿ 。",["ましょう","ません","ました"],0,"〜ましょう = ชวนกันทำ〜",5],
+["日本{にほん}へ 買{か}い物{もの}＿＿ 行{い}きます。",["に","を","で"],0,"คำนาม + に行{い}く = ไปเพื่อทำ〜",5],
+["りんごを 三{みっ}＿＿ ください。",["つ","まい","ほん"],0,"ของทั่วไปนับด้วย 〜つ (ひとつ ふたつ みっつ…)",5],
+["（ของที่อยู่ไกลทั้งคู่）＿＿ は 何{なん}ですか。",["あれ","これ","それ"],0,"これ ใกล้ผู้พูด / それ ใกล้ผู้ฟัง / あれ ไกลทั้งสองฝ่าย",5],
+["ここ＿＿ 駅{えき}まで 歩{ある}いて 十分{じゅっぷん}です。",["から","まで","を"],0,"〜から〜まで = จาก〜ถึง〜",5],
+["田中{たなか}さんは 学生{がくせい}＿＿ ありません。",["では","を","に"],0,"〜ではありません = ไม่ใช่〜 (พูดสั้นว่า じゃありません)",5],
+["明日{あした}は 早{はや}く 起{お}き＿＿ ならない。",["なければ","なくて","ないで"],0,"〜なければならない = ต้องทำ〜",4],
+["あした 雨{あめ}が 降{ふ}る＿＿ 思{おも}います。",["と","を","に"],0,"〜と思{おも}います = คิดว่า〜 (ใช้ と ก่อน 思{おも}う)",4],
+["友達{ともだち}と話{はな}すとき、「食{た}べます」は「食{た}＿＿」と言{い}います。",["べる","べた","べて"],0,"รูปธรรมดา (plain form) ของ 食{た}べます คือ 食{た}べる ใช้กับเพื่อนสนิท",4],
+["この ケーキは おいし＿＿ です。",["そう","いそう","くそう"],0,"〜そうです (ดูท่าจะ〜): คุณศัพท์ -い ตัด い แล้วเติม そう → おいしそう",4],
+["私{わたし}は 日本語{にほんご}が 話{はな}＿＿ 。",["せます","します","れます"],0,"รูปได้ (potential) ของ 話{はな}す คือ 話{はな}せる / 話{はな}せます",4],
+["休{やす}みの日{ひ}は、本{ほん}を読{よ}んだり、映画{えいが}を見{み}＿＿ します。",["たり","て","たら"],0,"V-たり、V-たり します = ทำโน่นทำนี่บ้าง",4],
+["寝{ね}る＿＿ 、歯{は}をみがきます。",["前に","後に","間に"],0,"รูปพจนานุกรม + 前{まえ}に = ก่อนจะทำ〜",4],
+["ご飯{はん}を食{た}べ＿＿、薬{くすり}を飲{の}みます。",["てから","たから","ないから"],0,"V-てから = หลังจากทำ〜แล้ว",4],
+["友達{ともだち}に お土産{みやげ}を ＿＿ 。（ฉันให้เพื่อน）",["あげました","もらいました","くれました"],0,"あげる = ฉันให้คนอื่น / もらう = ฉันได้รับ / くれる = คนอื่นให้ฉัน",4],
+["私{わたし}は 日本語{にほんご}を 話{はな}す＿＿ が できます。",["こと","もの","ところ"],0,"รูปพจนานุกรม + ことができます = สามารถทำ〜ได้",4],
+["先生{せんせい}に ほめ＿＿ 。",["られました","させました","ました"],0,"รูปถูกกระทำ (passive): ほめる → ほめられる (ถูกชม)",4],
+["音楽{おんがく}を聞{き}き＿＿ 、勉強{べんきょう}します。",["ながら","たり","てから"],0,"V-ます (ตัด ます) + ながら = ทำ〜ไปด้วย",4],
+["昨日{きのう}は 食{た}べ＿＿ ました。",["すぎ","すぎる","すぎて"],0,"V-ます (ตัด ます) + すぎる = 〜มากเกินไป → 食{た}べすぎました",4],
+["あした 雨{あめ}が 降{ふ}る＿＿ しれません。",["かも","かな","から"],0,"〜かもしれません = อาจจะ〜",4],
+["来年{らいねん}、日本{にほん}に 行{い}く＿＿ です。",["つもり","はず","よう"],0,"รูปพจนานุกรม + つもりです = ตั้งใจว่าจะ〜",4],
+["電車{でんしゃ}が 遅{おく}れた＿＿、遅刻{ちこく}しました。",["ので","のに","けど"],0,"〜ので = เพราะ〜 (ใช้บอกเหตุผลอย่างสุภาพ)",4],
+["お金{かね}が あっ＿＿ 、旅行{りょこう}に 行{い}きます。",["たら","ても","ので"],0,"〜たら = ถ้า〜 / เมื่อ〜",4]];
+const R=[["มาถึงโตเกียว","私{わたし}はタイから来{き}ました。\nきのう、東京{とうきょう}に着{つ}きました。\nホテルは駅{えき}の近{ちか}くです。\nきょうは、お寺{てら}を見{み}に行{い}きます。","ฉันมาจากประเทศไทย เมื่อวานมาถึงโตเกียว โรงแรมอยู่ใกล้สถานี วันนี้จะไปดูวัด",[["ถึงโตเกียวเมื่อไหร่",["เมื่อวาน","วันนี้","พรุ่งนี้"],0],["โรงแรมอยู่ที่ไหน",["ใกล้สนามบิน","ใกล้สถานี","ใกล้วัด"],1]]],
+["ป้ายหน้าร้าน","営業時間{えいぎょうじかん}：午前{ごぜん}10時{じ}から午後{ごご}8時{じ}まで\n休{やす}み：月曜日{げつようび}","เวลาทำการ 10 โมงเช้าถึง 2 ทุ่ม วันหยุด: วันจันทร์",[["ร้านปิดวันไหน",["วันจันทร์","วันอังคาร","วันอาทิตย์"],0],["ร้านปิดตอนกี่โมง",["10 โมงเช้า","2 ทุ่ม","4 โมงเย็น"],1]]],
+["ถามทาง","A：すみません、駅{えき}はどこですか。\nB：まっすぐ行{い}って、右{みぎ}に曲{ま}がってください。\n　　駅{えき}は銀行{ぎんこう}のとなりです。","A: ขอโทษครับ สถานีอยู่ที่ไหน B: ตรงไปแล้วเลี้ยวขวา สถานีอยู่ข้างธนาคาร",[["ต้องทำอย่างไรก่อน",["เลี้ยวซ้าย","ตรงไป","ขึ้นรถไฟ"],1],["สถานีอยู่ข้างอะไร",["ธนาคาร","โรงแรม","วัด"],0]]],
+["ที่ร้านอาหาร","A：いらっしゃいませ。何名{なんめい}さまですか。\nB：二人{ふたり}です。\nA：こちらへどうぞ。メニューです。\nB：おすすめは何{なん}ですか。\nA：今日{きょう}は魚{さかな}がおいしいです。\nB：じゃあ、それを二{ふた}つください。","A: ยินดีต้อนรับ มากี่ท่านคะ B: สองคนค่ะ A: เชิญทางนี้ค่ะ นี่คือเมนู B: มีอะไรแนะนำไหมคะ A: วันนี้ปลาอร่อยค่ะ B: งั้นขอปลานั้นสองที่ค่ะ",[["ลูกค้ามากี่คน",["1 คน","2 คน","3 คน"],1],["ร้านแนะนำอะไรวันนี้",["เนื้อ","ปลา","ผัก"],1]]],
+["เช็กอินโรงแรม","A：予約{よやく}している田中{たなか}です。\nB：田中{たなか}さまですね。パスポートを見{み}せてください。\nA：はい、どうぞ。\nB：お部屋{へや}は三階{さんがい}です。朝{あさ}ご飯{はん}は七時{しちじ}からです。\nA：ありがとうございます。","A: ผมชื่อทานากะ จองไว้แล้ว B: คุณทานากะใช่ไหมคะ ขอดูหนังสือเดินทางหน่อยค่ะ A: นี่ครับ B: ห้องอยู่ชั้น 3 ค่ะ อาหารเช้าเริ่มตั้งแต่ 7 โมง A: ขอบคุณครับ",[["ห้องพักอยู่ชั้นไหน",["ชั้น 2","ชั้น 3","ชั้น 7"],1],["อาหารเช้าเริ่มกี่โมง",["6 โมง","7 โมง","8 โมง"],1]]]];
+const L=[["いくらですか。","เท่าไหร่"],["トイレはどこですか。","ห้องน้ำอยู่ที่ไหน"],["駅{えき}はどこですか。","สถานีอยู่ที่ไหน"],["これをください。","ขออันนี้"],["水{みず}をください。","ขอน้ำหน่อย"],["おすすめは何{なん}ですか。","มีอะไรแนะนำไหม"],["写真{しゃしん}を撮{と}ってもいいですか。","ถ่ายรูปได้ไหม"],["英語{えいご}が話{はな}せますか。","พูดภาษาอังกฤษได้ไหม"],["もう一度{いちど}お願{ねが}いします。","ขอพูดอีกครั้งได้ไหม"],["予約{よやく}しています。","จองไว้แล้ว"],["カードで払{はら}えますか。","จ่ายด้วยบัตรได้ไหม"],["道{みち}に迷{まよ}いました。","หลงทาง"],
+["お会計{かいけい}をお願{ねが}いします。","ขอคิดเงินหน่อย"],["メニューを見{み}せてください。","ขอดูเมนูหน่อย"],["辛{から}くないですか。","ไม่เผ็ดใช่ไหม"],["これは何{なん}ですか。","นี่คืออะไร"],["高{たか}すぎます。","แพงเกินไป"],["もう少{すこ}し安{やす}くなりますか。","ลดอีกหน่อยได้ไหม"],["袋{ふくろ}はいりません。","ไม่เอาถุง"],["チェックインをお願{ねが}いします。","ขอเช็กอิน"],["部屋{へや}の鍵{かぎ}をなくしました。","ทำกุญแจห้องหาย"],["朝{あさ}ご飯{はん}は何時{なんじ}ですか。","อาหารเช้ากี่โมง"],["この電車{でんしゃ}は新宿{しんじゅく}に行{い}きますか。","รถไฟขบวนนี้ไปชินจูกุไหม"],["次{つぎ}の駅{えき}は何{なん}ですか。","สถานีต่อไปคืออะไร"],["どこで乗{の}り換{か}えますか。","ต้องเปลี่ยนสายที่ไหน"],["出口{でぐち}はどこですか。","ทางออกอยู่ที่ไหน"],["病院{びょういん}に行{い}きたいです。","อยากไปโรงพยาบาล"],["頭{あたま}が痛{いた}いです。","ปวดหัว"],["助{たす}けてください。","ช่วยด้วย"],["財布{さいふ}をなくしました。","กระเป๋าสตางค์หาย"],["日本語{にほんご}は少{すこ}し話{はな}せます。","พูดภาษาญี่ปุ่นได้นิดหน่อย"],["ゆっくり話{はな}してください。","ช่วยพูดช้าๆ หน่อย"],["分{わ}かりません。","ไม่เข้าใจ"]];
+
+const $=s=>document.querySelector(s),M=$("#m");
+const day0=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const INT=[0,1,2,4,8,16];
+const DEF=()=>({box:{},mist:[],days:{},dc:{},sd:{},plan:null,lvf:0});
+let S=DEF();
+try{const a=JSON.parse(localStorage.getItem("jpk2")||"null");if(a)S={...S,...a};else{const o=JSON.parse(localStorage.getItem("jpk")||"{}");Object.keys(o).forEach(k=>S.box[k]={b:3,d:day0()+4})}}catch(e){}
+const save=()=>{try{localStorage.setItem("jpk2",JSON.stringify(S))}catch(e){}};
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const jaV=()=>{try{return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang.replace("_","-")))}catch(e){return[]}};
+const vScore=v=>/kyoko/i.test(v.name)&&/enhanced|premium/i.test(v.name)?5:/natural|neural|online|premium|enhanced|siri/i.test(v.name)?3:/nanami|keita|kyoko|otoya|o-ren|google|haruka|ayumi/i.test(v.name)?2:1;
+const bestV=()=>{const l=jaV();return l.find(v=>v.name===S.voice)||[...l].sort((a,b)=>vScore(b)-vScore(a))[0]};
+const RATE=()=>S.rate||0.9;
+function say(t,slow){t=plain(t);
+  try{
+    speechSynthesis.cancel();
+    const v=bestV(),r=RATE()*(slow?.7:1);
+    let b=false;
+    String(t).split(/[\n|]/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
+      if(/^[A-B][：:]/.test(line))b=/^B/.test(line);
+      const u=new SpeechSynthesisUtterance(line.replace(/^[A-B][：:]\s*/,"").replace(/[　]+/g,""));
+      u.lang="ja-JP";u.rate=r;u.pitch=b?1.12:1;if(v)u.voice=v;speechSynthesis.speak(u);
+    });
+  }catch(e){}
+}
+function vsUI(){
+  const l=jaV(),el=$("#vs"),cur=bestV();
+  const open=el.open;
+  el.innerHTML=`<summary>ตั้งค่าเสียงและความเร็ว</summary>`+(l.length?`<label>เสียง<select id="vsel">${[...l].sort((a,b)=>vScore(b)-vScore(a)).map(v=>`<option value="${v.name}"${cur&&v.name===cur.name?" selected":""}>${v.name}</option>`).join("")}</select></label>`:`<p class="sub">เครื่องนี้ยังไม่มีเสียงภาษาญี่ปุ่น ให้เปิดหรือดาวน์โหลดเสียงภาษาญี่ปุ่นในการตั้งค่าระบบ แล้วโหลดหน้านี้ใหม่</p>`)+`<label>ความเร็ว<select id="vrate">${[[.75,"ช้า"],[.9,"กลาง (แนะนำ)"],[1,"เร็วแบบเจ้าของภาษา"]].map(([x,n])=>`<option value="${x}"${RATE()==x?" selected":""}>${n}</option>`).join("")}</select></label><button id="vtest" class="tg">ทดลองฟัง</button>`;
+  el.open=open;
+  const t=$("#vsel");if(t)t.onchange=()=>{S.voice=t.value;save();say("こんにちは。わたしは、たなかです。")};
+  $("#vrate").onchange=e=>{S.rate=+e.target.value;save();say("すみません、駅はどこですか。")};
+  $("#vtest").onclick=()=>say("いらっしゃいませ。こちらへどうぞ。");
+}
+try{speechSynthesis.onvoiceschanged=()=>vsUI()}catch(e){}
+const mc=(c,pool)=>sh([c,...sh(pool.filter(x=>x!==c)).slice(0,2)]);
+function mk(p,c,pool,e,extra={}){const o=mc(c,pool);return{p,o,a:o.indexOf(c),e,...extra}}
+const RB=/([\u4e00-\u9fff々]+)\{([^}]+)\}/g;
+const rb=s=>String(s).replace(RB,'<ruby class="t">$1<rt>$2</rt></ruby>');
+const plain=s=>String(s).replace(/\{[^}]*\}/g,"");
+const lvOf=(key,x)=>key=="v"?LV[x]:LVK[x];
+const tagL=n=>n=="x"?'<span class="lv nx">เที่ยว</span>':`<span class="lv n${n}">N${n}</span>`;
+const fr=(w,r,on=1)=>on&&r!==w?`<ruby>${w}<rt>${r}</rt></ruby>`:w;
+const tick=k=>{const t=day0();S.days[t]=(S.days[t]||0)+1;if(k){S.dc[t]=S.dc[t]||{};S.dc[t][k]=(S.dc[t][k]||0)+1;checkDone()}};
+const isDone=d=>!!S.sd[d];
+function streak(){
+  let d=day0(),n=0,lastGap=1e9,g=0;
+  if(!isDone(d))d--;
+  while(g++<5000){
+    if(isDone(d)){n++;d--;continue}
+    if(isDone(d-1)&&(lastGap===1e9||lastGap-d>=7)){lastGap=d;d--;continue}
+    break;
+  }
+  return n;
+}
+const TGT={c:10,l:8,g:8,r:2,n:8,v:8,k:8,m:5};
+const SKI={c:["ทบทวนการ์ด","คำศัพท์และคันจิที่ถึงรอบทบทวน","ใบ"],l:["ฟังประโยคเที่ยว","ฟังแล้วเลือกความหมาย","ข้อ"],g:["ไวยากรณ์","เติมช่องว่างในประโยค","ข้อ"],r:["อ่านบทสั้น","อ่านบทสนทนาแล้วตอบคำถาม","ข้อ"],n:["ฟังตัวเลข","ฟังราคาและเวลา","ข้อ"],v:["ควิซคำศัพท์","เลือกคำตอบ","ข้อ"],k:["ควิซคันจิ","อ่านและความหมาย","ข้อ"],m:["ทวนข้อที่ผิด","ข้อที่เคยตอบผิดมาก่อน","ข้อ"]};
+const prog=k=>(S.dc[day0()]||{})[k]||0;
+function mkPlan(ex=[]){
+  const w=k=>k=="m"?4:1+Math.min(6,S.mist.filter(m=>m.t==k).length);
+  const pool=["l","g","r","n","v","k"].concat(S.mist.length>=5?["m"]:[]);
+  const pick=x=>{const c=pool.filter(k=>!x.includes(k));if(!c.length)return pool[0];let r=Math.random()*c.reduce((s,k)=>s+w(k),0);for(const k of c){r-=w(k);if(r<=0)return k}return c[0]};
+  const b=pick(ex),c=pick([...ex,b]);
+  return{d:day0(),b,c,re:0};
+}
+function plan(){if(!S.plan||S.plan.d!=day0()){S.plan=mkPlan();save()}return S.plan}
+const stepsOf=p=>["c",p.b,p.c].map(k=>({k,t:TGT[k]}));
+const nDone=()=>stepsOf(plan()).filter(s=>prog(s.k)>=s.t).length;
+let tt;function toast(m){const e=$("#toast");if(!e)return;e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{e.hidden=true},4500)}
+function checkDone(){const d=day0();if(S.sd[d])return;if(nDone()==3){S.sd[d]=1;save();toast(`ครบแผนวันนี้แล้ว · สแตก ${streak()} วัน`)}}
+const stat=()=>{$("#cnt").textContent=`วันนี้ ${nDone()}/3 · สแตก ${streak()} วัน`};
+const fV=()=>V.filter(x=>!S.lvf||LV[x[0]]==String(S.lvf));
+const fK=()=>K.filter(x=>!S.lvf||LVK[x[0]]==String(S.lvf));
+
+let cool={},sess=0,tab="t",mode="f",extra=false,last="",kb={};
+addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const f=kb["k"+e.key];
+  if(f){e.preventDefault();f();return}
+  if((e.key=="Enter"||e.key==" ")&&kb.enter&&!(document.activeElement&&document.activeElement.tagName=="BUTTON")){e.preventDefault();kb.enter()}
+});
+
+function flash(list,key){
+  const t=day0(),rec=x=>S.box[key+x[0]];
+  const due=list.filter(x=>rec(x)&&rec(x).d<=t),fresh=list.filter(x=>!rec(x)),mas=list.filter(x=>rec(x)&&rec(x).b>=4).length;
+  const dueE=due.filter(x=>!((cool[key+x[0]]||0)>sess));
+  let pool=dueE.length?dueE:fresh.length?fresh.slice(0,5):due;
+  if(!dueE.length&&!fresh.length&&due.length){const o=list.filter(x=>!((cool[key+x.id]||0)>sess)&&key+x.id!=last);if(o.length)pool=sh(o).slice(0,8)}
+  if(!dueE.length&&!fresh.length&&due.length){const o=list.filter(x=>!((cool[key+x[0]]||0)>sess)&&key+x[0]!=last);if(o.length)pool=sh(o).slice(0,8)}
+  if(!pool.length&&extra)pool=list;
+  if(!pool.length){
+    M.innerHTML=`<div class="q ctr">ทบทวนครบสำหรับวันนี้แล้ว<br><span class="sub">แม่นแล้ว ${mas} / ${list.length} · การ์ดที่จำได้จะกลับมาถามอีกตามรอบ 1, 2, 4, 8, 16 วัน</span><button class="go" id="ex">ฝึกเพิ่มทุกใบ</button></div>`;
+    $("#ex").onclick=()=>{extra=true;flash(list,key)};kb={};return;
+  }
+  if(pool.length>1)pool=pool.filter(x=>key+x[0]!=last);
+  const c=pool[Math.random()*pool.length|0],id=key+c[0];last=id;
+  M.innerHTML=`<div class="sub">ค้างทบทวน <b>${due.length}</b> · ใหม่ ${fresh.length} · แม่นแล้ว ${mas} / ${list.length}<span class="kbh"><br>Space = ดูคำตอบ · 1 = ยังไม่แน่น · 2 = จำได้</span></div><button class="card" id="cd">${tagL(lvOf(key,c[0]))}<span class="jp">${fr(c[0],c[1],key=="v")}</span></button><div class="row"><button id="sp">ฟังเสียง</button><button id="no">ยังไม่แน่น</button><button id="yes" class="ok">จำได้</button></div>`;
+  const s1=()=>say(c[3]||c[1]);
+  const flip=()=>{$("#cd").innerHTML=`${tagL(lvOf(key,c[0]))}<span class="jp">${fr(c[0],c[1],key=="v")}</span><span class="back">${key=="v"&&c[1]!==c[0]?"":`<b>${c[1]}</b>`}${c[2]}${c[3]?`<br>ตัวอย่าง: ${c[3]}`:""}</span>`;s1()};
+  const mark=g=>{const r=S.box[id]||{b:0,d:t};r.b=g?Math.min(5,r.b+1):1;r.d=g?t+INT[r.b]:t;S.box[id]=r;if(!g)cool[id]=sess+Math.min(11,list.length);sess++;tick("c");save();stat();flash(list,key)};
+  $("#cd").onclick=flip;$("#sp").onclick=s1;$("#no").onclick=()=>mark(0);$("#yes").onclick=()=>mark(1);
+  kb={enter:flip,k1:()=>mark(0),k2:()=>mark(1)};
+}
+
+function quiz(qs,head="",rev=false){
+  let i=0,s=0;const wr=[];
+  (function show(){
+    if(i>=qs.length){
+      M.innerHTML=`${head}<div class="q ctr"><b>ได้ ${s} / ${qs.length}</b>${wr.length?`<button class="go" id="wr">ทวนข้อที่ผิด (${wr.length})</button>`:"<br>ถูกทุกข้อ"}<button class="go alt" id="again">ทำชุดใหม่</button></div>`;
+      $("#again").onclick=go;if(wr.length)$("#wr").onclick=()=>quiz(sh(wr),head,rev);kb={};return;
+    }
+    const q=qs[i];
+    M.innerHTML=`${head}<div class="sub">ข้อ ${i+1} / ${qs.length} ${q.lv?tagL(q.lv):""}</div><div class="q">${rb(q.p)}</div>${q.say?`<div class="row"><button id="pl">ฟัง</button><button id="sl">ฟังช้า</button></div>`:""}<div class="opts">${q.o.map((t,j)=>`<button class="opt" data-j="${j}">${rb(t)}</button>`).join("")}</div><div id="fb"></div>`;
+    if(q.say){$("#pl").onclick=()=>say(q.say);$("#sl").onclick=()=>say(q.say,1);say(q.say)}
+    const key=q.p+"|"+q.e,opts=M.querySelectorAll(".opt");
+    opts.forEach(b=>b.onclick=()=>{
+      const j=+b.dataset.j;tick(rev?"m":q.t);
+      if(j==q.a){s++;if(rev)S.mist=S.mist.filter(m=>m.p+"|"+m.e!=key)}
+      else{wr.push(q);if(!q.nm&&!S.mist.some(m=>m.p+"|"+m.e==key)){S.mist.push({p:q.p,o:q.o,a:q.a,e:q.e,say:q.say,lv:q.lv,t:q.t});if(S.mist.length>60)S.mist.shift()}}
+      save();stat();renderNav();
+      opts.forEach((x,k)=>{x.disabled=true;if(k==q.a)x.classList.add("right");else if(k==j)x.classList.add("wrong")});
+      $("#fb").innerHTML=`<div class="fb">${j==q.a?"ถูกต้อง":"ยังไม่ถูก"} · ${rb(q.e)}</div><button class="go" id="nx">${i+1<qs.length?"ข้อต่อไป":"ดูคะแนน"}</button>`;
+      $("#nx").onclick=()=>{i++;show()};$("#nx").focus();
+    });
+    const ch=j=>{const b=opts[j];b&&!b.disabled&&b.click()};
+    kb={k1:()=>ch(0),k2:()=>ch(1),k3:()=>ch(2),enter:()=>{const n=$("#nx");n&&n.click()}};
+  })();
+}
+
+const vq=()=>sh(fV()).slice(0,10).map(w=>Math.random()<.6?mk(`<span class="big">${fr(w[0],w[1])}</span>`,w[2],V.map(x=>x[2]),`${w[0]} อ่านว่า ${w[1]}`,{lv:lvOf("v",w[0]),t:"v"}):mk(`คำไหนแปลว่า「${w[2]}」`,w[0],V.map(x=>x[0]),`${w[0]} อ่านว่า ${w[1]}`,{lv:lvOf("v",w[0]),t:"v"}));
+const kq=()=>sh(fK()).slice(0,10).map(k=>Math.random()<.5?mk(`<span class="big">${k[0]}</span>`,k[2],K.map(x=>x[2]),`${k[0]} อ่านว่า ${k[1]} เช่น ${k[3]}`,{lv:lvOf("k",k[0]),t:"k"}):mk(`ตัวคันจิไหนแปลว่า「${k[2]}」`,k[0],K.map(x=>x[0]),`${k[0]} (${k[1]})`,{lv:lvOf("k",k[0]),t:"k"}));
+const gq=()=>sh(G.filter(g=>!S.lvf||g[4]==S.lvf)).slice(0,10).map(g=>{const c=g[1][g[2]],o=sh(g[1]);return{t:"g",lv:g[4],p:`<span class="big" style="font-size:26px">${g[0]}</span>`,o,a:o.indexOf(c),e:g[3]}});
+const lq=()=>sh(L).slice(0,8).map(l=>mk("ฟังแล้วเลือกความหมาย",l[1],L.map(x=>x[1]),`${l[0]} = ${l[1]}`,{say:l[0],t:"l"}));
+const nq=()=>Array.from({length:8},(_,i)=>{
+  const price=i%2==0;
+  const gen=price?()=>{const v=(1+Math.random()*98|0)*(Math.random()<.5?100:10);return{t:v.toLocaleString()+" เยน",s:v+"円"}}
+    :()=>{const h=1+Math.random()*11|0,m=[0,10,15,30,45][Math.random()*5|0];return{t:h+":"+String(m).padStart(2,"0"),s:h+"時"+(m==30?"半":m?m+"分":"")}};
+  const c=gen(),o=[c.t];while(o.length<3){const x=gen().t;if(!o.includes(x))o.push(x)}
+  const oo=sh(o);
+  return{t:"n",p:price?"ฟังแล้วเลือกราคา":"ฟังแล้วเลือกเวลา",say:c.s,o:oo,a:oo.indexOf(c.t),e:`ได้ยิน ${c.s} = ${c.t}`};
+});
+
+function reading(){
+  M.innerHTML=`<div class="sub">เลือกบทอ่าน</div><div class="list">${R.map((r,i)=>`<button data-i="${i}">${r[0]}</button>`).join("")}</div>`;
+  M.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
+    const r=R[+b.dataset.i];
+    const head=`<div class="q"><span style="font-family:'Noto Serif JP',serif;font-size:20px">${rb(r[1])}</span><div class="row"><button onclick="say(this.dataset.t)" data-t="${plain(r[1]).replace(/\n/g,"|")}">ฟังบทอ่าน</button></div><details><summary>ดูคำแปล</summary>${r[2]}</details></div>`;
+    quiz(r[3].map(x=>{const c=x[1][x[2]],o=sh(x[1]);return{t:"r",p:x[0],o,a:o.indexOf(c),e:`คำตอบ: ${c}`,nm:1}}),head);
+  });
+}
+
+
+const T=[["t","วันนี้"],["v","คำศัพท์"],["k","คันจิ"],["g","ไวยากรณ์"],["r","อ่าน"],["l","ฟัง"],["n","เลข"],["m","ทวน"]];
+function renderNav(){
+  $("#nav").innerHTML=T.map(([k,n])=>`<button class="${k==tab?"on":""}" data-t="${k}">${n}${k=="m"&&S.mist.length?" ("+S.mist.length+")":""}</button>`).join("");
+  $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;mode="f";extra=false;go()});
+}
+const CATN={T:"เดินทางและถามทาง",H:"ที่พัก",R:"ร้านอาหาร",S:"ช้อปปิ้ง",E:"สุขภาพและเหตุฉุกเฉิน",G:"บทสนทนาทั่วไป"};
+const dueN=(list,key)=>list.filter(x=>{const r=S.box[key+x[0]];return r&&r.d<=day0()}).length;
+function start(k){
+  mode=k=="c"?"f":"q";extra=false;
+  tab=k=="c"?(dueN(K,"k")>dueN(V,"v")?"k":"v"):k;
+  go();
+}
+function today(){
+  const p=plan(),st=stepsOf(p),d=day0(),done=nDone();
+  const dn=["อา","จ","อ","พ","พฤ","ศ","ส"];
+  const w0=new Date(d*864e5).getUTCDay(),dots=Array.from({length:7},(_,i)=>{const x=d-w0+i,w=new Date(x*864e5).getUTCDay();return `<span class="dot${isDone(x)?" on":""}${x==d?" now":""}" title="${x>d?"ยังไม่ถึง":isDone(x)?"ครบแผน":"ยังไม่ครบ"}">${dn[w]}</span>`}).join("");
+  const rows=st.map(s=>{const n=Math.min(prog(s.k),s.t),ok=n>=s.t,i=SKI[s.k];return `<div class="step${ok?" ok":""}"><div><b>${i[0]}</b><div class="sub">${i[1]} · ${n} / ${s.t} ${i[2]}</div></div><button class="go" data-k="${s.k}">${ok?"ทำเพิ่ม":"เริ่ม"}</button></div>`}).join("");
+  const ws=V.length,mas=V.filter(x=>{const r=S.box["v"+x[0]];return r&&r.b>=3}).length;
+  const bars=Object.keys(CATN).map(c=>{const l=V.filter(x=>CAT[x[0]]==c),ok=l.filter(x=>{const r=S.box["v"+x[0]];return r&&r.b>=3}).length,pc=Math.round(ok/l.length*100);return `<div class="mt"><div class="mh"><span>${CATN[c]}</span><span>${ok} / ${l.length} คำ</span></div><div class="bar" role="progressbar" aria-label="${CATN[c]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div></div>`}).join("");
+  M.innerHTML=`<div class="q ctr"><div class="sk">${streak()}</div><div>สแตกวัน</div><div class="dots">${dots}</div><div class="sub">ทำแผนประจำวันให้ครบเพื่อนับสแตก · พักได้ 1 วันต่อสัปดาห์โดยสแตกไม่ขาด</div></div><div class="sub"><b>แผนวันนี้</b> ประมาณ 15 นาที · ครบแล้ว ${done} / 3</div>${rows}${p.re?"":`<button class="go alt" id="rr">สุ่มเมนูใหม่ (ได้ 1 ครั้งต่อวัน)</button>`}<div class="sub" style="margin-top:18px"><b>ความพร้อมเที่ยวญี่ปุ่น</b> · จำคำศัพท์ได้แล้ว ${mas} / ${ws} คำ</div>${bars}`;
+  M.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>start(b.dataset.k));
+  const rr=$("#rr");if(rr)rr.onclick=()=>{const q=mkPlan([p.b,p.c]);S.plan={...q,re:1};save();today();stat()};
+}
+function go(){
+  kb={};renderNav();
+  document.body.classList.toggle("nofg",S.fg===false&&(tab=="g"||tab=="r"));
+  const fgT=()=>`คำอ่านฮิรางานะ: ${S.fg===false?"ปิด":"เปิด"}`;
+  let sw="";
+  if(tab=="v"||tab=="k")sw+=`<div class="seg"><button class="${mode=="f"?"on":""}" data-m="f">บัตรคำ (ทบทวนตามรอบ)</button><button class="${mode=="q"?"on":""}" data-m="q">ควิซ</button></div>`;
+  if(tab=="v"||tab=="k"||tab=="g")sw+=`<div class="seg">${[[0,"ทุกระดับ"],[5,"N5"],[4,"N4"]].map(([v,n])=>`<button class="${(S.lvf||0)==v?"on":""}" data-lv="${v}">${n}</button>`).join("")}</div>`;
+  if(tab=="g"||tab=="r")sw+=`<div class="seg"><button class="tg" id="fg" aria-pressed="${S.fg!==false}">${fgT()}</button></div>`;
+  $("#sw").innerHTML=sw;
+  $("#sw").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;go()});
+  $("#sw").querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{S.lvf=+b.dataset.lv;save();go()});
+  const fg=$("#fg");if(fg)fg.onclick=function(){S.fg=S.fg===false;save();document.body.classList.toggle("nofg",S.fg===false);this.textContent=fgT();this.setAttribute("aria-pressed",S.fg!==false)};
+  if(tab=="t")today();
+  else if(tab=="v")mode=="f"?flash(fV(),"v"):quiz(vq());
+  else if(tab=="k")mode=="f"?flash(fK(),"k"):quiz(kq());
+  else if(tab=="g")quiz(gq());
+  else if(tab=="r")reading();
+  else if(tab=="l")quiz(lq());
+  else if(tab=="n")quiz(nq());
+  else if(S.mist.length)quiz(sh(S.mist).slice(0,10),"",true);
+  else M.innerHTML=`<div class="q ctr">ยังไม่มีข้อที่ผิด<br><span class="sub">ข้อที่ตอบผิดในทุกหมวดจะถูกเก็บไว้ที่นี่ และหายไปเมื่อตอบถูกในหน้านี้</span></div>`;
+  stat();
+}
+$("#rst").onclick=function(){
+  if(this.dataset.s){S={...DEF(),voice:S.voice,rate:S.rate,fg:S.fg};save();delete this.dataset.s;this.textContent="ล้างข้อมูลความคืบหน้า";go()}
+  else{this.dataset.s=1;this.textContent="แตะอีกครั้งเพื่อยืนยัน"}
+};
+vsUI();go();
+</script>
+<script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",()=>{try{navigator.serviceWorker.register("sw.js")}catch(e){}})}</script>
+</body>
+</html>
