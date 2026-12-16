@@ -47,6 +47,7 @@ details{color:var(--mut);font-size:15px;margin-top:8px}
 .ctr{text-align:center}
 .lnk{background:none;border:0;color:var(--mut);text-decoration:underline;padding:4px 0;font-size:13px}.go.alt{background:var(--card);color:var(--ink);border-color:var(--line)}.kbh{display:none}@media (hover:hover) and (pointer:fine){.kbh{display:inline}}ruby{ruby-position:over}rt{font:400 .32em Sarabun,sans-serif;color:var(--mut);letter-spacing:.05em}body.nofg ruby.t rt{display:none}.tg{padding:6px 14px;border:1px solid var(--line);background:none;border-radius:99px;font-size:15px}.vs{margin:10px 0;font-size:15px;color:var(--mut)}.vs summary{cursor:pointer;padding:4px 0}.vs label{display:flex;gap:8px;align-items:center;margin:6px 0}.vs select{flex:1;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}.lv{display:inline-block;font:600 12px/1.5 Sarabun,sans-serif;padding:0 8px;border-radius:99px;border:1px solid currentColor;vertical-align:middle}.lv.n5{color:var(--ok)}.lv.n4{color:var(--ac)}.card .lv{position:absolute;top:12px;left:12px}.lv.nx{color:var(--mut)}.sk{font:600 56px/1.1 "Noto Serif JP",serif;color:var(--st)}.dots{display:flex;justify-content:center;gap:8px;margin:10px 0}.dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-size:12px;color:var(--mut)}.dot.on{background:var(--ok);border-color:var(--ok);color:var(--acx)}.dot.now{outline:2px solid var(--ac);outline-offset:2px}.step{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}.step .go{width:auto;flex:none;margin:0;padding:8px 18px}.step.ok .go{background:var(--card);color:var(--ink);border-color:var(--line)}.mt{margin:10px 0}.mh{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;z-index:9;max-width:90vw;text-align:center}.toast[hidden]{display:none}.tiny{color:var(--mut);font-size:13px;margin-top:16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ch{white-space:normal;font-size:15px}.ch table{width:100%;border-collapse:collapse;margin:6px 0;font-size:14px}.ch th,.ch td{border:1px solid var(--line);padding:4px 5px;text-align:center}.ch th{background:color-mix(in srgb,var(--ac) 10%,var(--card));font-weight:600}.ch summary{font-weight:600;font-size:17px;color:var(--ink);cursor:pointer;padding:6px 0}.ch details{margin:4px 0;color:var(--ink);font-size:15px}.ch p{margin:6px 0}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b4a8b">
@@ -412,12 +413,12 @@ function streak(){
   }
   return n;
 }
-const TGT={c:10,l:8,g:8,r:2,n:8,v:8,k:8,m:5};
-const SKI={c:["ทบทวนการ์ด","คำศัพท์และคันจิที่ถึงรอบทบทวน","ใบ"],l:["ฟังประโยคเที่ยว","ฟังแล้วเลือกความหมาย","ข้อ"],g:["ไวยากรณ์","เติมช่องว่างในประโยค","ข้อ"],r:["อ่านบทสั้น","อ่านบทสนทนาแล้วตอบคำถาม","ข้อ"],n:["ฟังตัวเลข","ฟังราคาและเวลา","ข้อ"],v:["ควิซคำศัพท์","เลือกคำตอบ","ข้อ"],k:["ควิซคันจิ","อ่านและความหมาย","ข้อ"],m:["ทวนข้อที่ผิด","ข้อที่เคยตอบผิดมาก่อน","ข้อ"]};
+const TGT={c:10,l:8,g:8,r:2,n:8,v:8,k:8,m:5,j:8};
+const SKI={j:["ผันคำ","ผันกริยาและคำคุณศัพท์ตามรูปที่กำหนด","ข้อ"],c:["ทบทวนการ์ด","คำศัพท์และคันจิที่ถึงรอบทบทวน","ใบ"],l:["ฟังประโยคเที่ยว","ฟังแล้วเลือกความหมาย","ข้อ"],g:["ไวยากรณ์","เติมช่องว่างในประโยค","ข้อ"],r:["อ่านบทสั้น","อ่านบทสนทนาแล้วตอบคำถาม","ข้อ"],n:["ฟังตัวเลข","ฟังราคาและเวลา","ข้อ"],v:["ควิซคำศัพท์","เลือกคำตอบ","ข้อ"],k:["ควิซคันจิ","อ่านและความหมาย","ข้อ"],m:["ทวนข้อที่ผิด","ข้อที่เคยตอบผิดมาก่อน","ข้อ"]};
 const prog=k=>(S.dc[day0()]||{})[k]||0;
 function mkPlan(ex=[]){
   const w=k=>k=="m"?4:1+Math.min(6,S.mist.filter(m=>m.t==k).length);
-  const pool=["l","g","r","n","v","k"].concat(S.mist.length>=5?["m"]:[]);
+  const pool=["l","g","r","n","v","k","j"].concat(S.mist.length>=5?["m"]:[]);
   const pick=x=>{const c=pool.filter(k=>!x.includes(k));if(!c.length)return pool[0];let r=Math.random()*c.reduce((s,k)=>s+w(k),0);for(const k of c){r-=w(k);if(r<=0)return k}return c[0]};
   const b=pick(ex),c=pick([...ex,b]);
   return{d:day0(),b,c,re:0};
@@ -509,7 +510,439 @@ function reading(){
 }
 
 
-const T=[["t","วันนี้"],["v","คำศัพท์"],["k","คันจิ"],["g","ไวยากรณ์"],["r","อ่าน"],["l","ฟัง"],["n","เลข"],["m","ทวน"]];
+/* __JUG__ */
+/* ===== ผันคำ: ฝึกผันกริยา / คำคุณศัพท์ / รูปขอร้อง ===== */
+const JROW={"う":"わいうえお","く":"かきくけこ","ぐ":"がぎぐげご","す":"さしすせそ","つ":"たちつてと","ぬ":"なにぬねの","ぶ":"ばびぶべぼ","む":"まみむめも","る":"らりるれろ"};
+const JTE={"う":["って","った"],"つ":["って","った"],"る":["って","った"],"む":["んで","んだ"],"ぶ":["んで","んだ"],"ぬ":["んで","んだ"],"く":["いて","いた"],"ぐ":["いで","いだ"],"す":["して","した"]};
+const JKI={a:0,i:1,u:2,e:3,o:4};
+const JVRAW=`行{い}く|ไป|1|5|iku
+買{か}う|ซื้อ|1|5
+会{あ}う|พบ / เจอ|1|5
+言{い}う|พูด / บอก|1|5
+使{つか}う|ใช้|1|5
+習{なら}う|เรียน (ฝึก)|1|5
+歌{うた}う|ร้องเพลง|1|5
+手伝{てつだ}う|ช่วย|1|5
+思{おも}う|คิดว่า|1|4|np,s
+払{はら}う|จ่าย|1|4
+笑{わら}う|หัวเราะ|1|4
+間{ま}に合{あ}う|ทัน|1|4
+書{か}く|เขียน|1|5
+聞{き}く|ฟัง / ถาม|1|5
+歩{ある}く|เดิน|1|5
+働{はたら}く|ทำงาน|1|5
+泣{な}く|ร้องไห้|1|4
+泳{およ}ぐ|ว่ายน้ำ|1|5
+急{いそ}ぐ|รีบ|1|5
+話{はな}す|พูดคุย|1|5
+貸{か}す|ให้ยืม|1|5
+探{さが}す|ค้นหา|1|4
+渡{わた}す|ส่งให้ / ยื่นให้|1|4
+直{なお}す|แก้ไข / ซ่อม|1|4
+待{ま}つ|รอ|1|5
+持{も}つ|ถือ / มี|1|5
+立{た}つ|ยืน|1|5
+遊{あそ}ぶ|เล่น / เที่ยว|1|5
+呼{よ}ぶ|เรียก|1|5
+運{はこ}ぶ|ขนย้าย|1|4
+選{えら}ぶ|เลือก|1|4
+飲{の}む|ดื่ม|1|5
+読{よ}む|อ่าน|1|5
+休{やす}む|พัก / หยุด|1|5
+住{す}む|อาศัยอยู่|1|5
+頼{たの}む|ขอร้อง / สั่ง|1|4
+乗{の}る|ขึ้น (พาหนะ)|1|5
+帰{かえ}る|กลับ|1|5
+入{はい}る|เข้า|1|5
+走{はし}る|วิ่ง|1|5
+分{わ}かる|เข้าใจ|1|5|s
+作{つく}る|ทำ / สร้าง|1|5
+撮{と}る|ถ่าย (ภาพ)|1|5
+座{すわ}る|นั่ง|1|5
+売{う}る|ขาย|1|5
+送{おく}る|ส่ง|1|4
+切{き}る|ตัด|1|5
+知{し}る|รู้จัก|1|5|np,s
+触{さわ}る|แตะ / สัมผัส|1|4
+食{た}べる|กิน|2|5
+見{み}る|ดู / มอง|2|5
+起{お}きる|ตื่น / ลุกขึ้น|2|5
+寝{ね}る|นอน|2|5
+出{で}る|ออก|2|5
+着{き}る|สวมใส่ (เสื้อ)|2|5
+いる|อยู่ (สิ่งมีชีวิต)|2|5|np
+教{おし}える|สอน / บอก|2|5
+覚{おぼ}える|จำ|2|5
+開{あ}ける|เปิด|2|5
+閉{し}める|ปิด|2|5
+忘{わす}れる|ลืม|2|5
+降{お}りる|ลง|2|5
+借{か}りる|ยืม|2|5
+浴{あ}びる|อาบ (น้ำ)|2|5
+始{はじ}める|เริ่ม|2|5
+止{と}める|หยุด / จอด|2|5
+疲{つか}れる|เหนื่อย|2|5|s
+決{き}める|ตัดสินใจ|2|4
+考{かんが}える|คิด / พิจารณา|2|4
+調{しら}べる|ตรวจสอบ|2|4
+乗{の}り換{か}える|เปลี่ยน (รถ)|2|4
+見{み}える|มองเห็น|2|4|s
+集{あつ}める|รวบรวม|2|4
+伝{つた}える|บอกต่อ|2|4
+変{か}える|เปลี่ยน|2|4
+捨{す}てる|ทิ้ง|2|4
+続{つづ}ける|ทำต่อ|2|4
+慣{な}れる|คุ้นเคย|2|4|s
+見{み}つける|หาเจอ|2|4
+勉強{べんきょう}する|เรียน / ศึกษา|3|5
+散歩{さんぽ}する|เดินเล่น|3|5
+予約{よやく}する|จอง|3|4
+運転{うんてん}する|ขับ (รถ)|3|4
+質問{しつもん}する|ถามคำถาม|3|4
+心配{しんぱい}する|กังวล|3|4
+する|ทำ|3|5
+来{く}る|มา|3|5`;
+const jv=JVRAW.split("\n").map(l=>{const a=l.split("|");return{w:a[0],t:a[1],g:+a[2],lv:+a[3],f:(a[4]||"").split(","),p:plain(a[0]),kuru:a[0]=="来{く}る"}});
+const JG={1:"กลุ่ม 1",2:"กลุ่ม 2",3:"กลุ่ม 3"};
+
+/* base (ส่วนที่ผันแล้ว ก่อนต่อท้าย) */
+function jb(v,k){
+  const w=v.w;
+  if(v.kuru)return {i:"来{き}",a:"来{こ}",te:"来{き}て",ta:"来{き}た",u:w}[k];
+  if(v.g==3){const s=w.slice(0,-2);return {i:s+"し",a:s+"し",te:s+"して",ta:s+"した",u:w}[k]}
+  const st=w.slice(0,-1),e=w.slice(-1);
+  if(v.g==2)return {i:st,a:st,te:st+"て",ta:st+"た",u:w}[k];
+  if(k=="te"||k=="ta"){if(v.f.includes("iku"))return st+(k=="te"?"って":"った");return st+JTE[e][k=="te"?0:1]}
+  return k=="u"?w:st+JROW[e][JKI[k]];
+}
+/* ตัวหลอกที่ "ผิดแบบที่คนสับสนจริง" เรียงตามความน่าสับสน */
+function jwrong(v,k){
+  const w=v.w;
+  if(v.kuru){
+    const m={i:["来{こ}","来{く}"],a:["来{き}","来{く}"],te:["来{こ}て","来{く}て","来{き}って"],ta:["来{こ}た","来{く}た","来{き}った"]};return m[k]||[];
+  }
+  if(v.g==3){const s=w.slice(0,-2);
+    const m={i:["さ","せ","す"],a:["さ","せ","す"],te:["すて","しいて","さって","せて"],ta:["すた","しいた","さった","せた"]};return (m[k]||[]).map(x=>s+x);
+  }
+  const st=w.slice(0,-1),e=w.slice(-1),out=[];
+  if(k=="te"||k=="ta"){
+    const ix=k=="te"?0:1;
+    if(v.g==2)out.push(st+JTE["る"][ix]);               // 食べって (ปฏิบัติเหมือนกลุ่ม 1)
+    else{
+      if(e=="る")out.push(st+(ix?"た":"て"));         // 帰て (ปฏิบัติเหมือนกลุ่ม 2)
+      if(v.f.includes("iku"))out.push(st+(ix?"いた":"いて"));
+    }
+    Object.keys(JTE).forEach(x=>{if(x!=e||v.g==2)out.push(st+JTE[x][ix])});
+    return out;
+  }
+  if(v.g==2){
+    if(k=="i")return [st+"り",w];
+    if(k=="a")return [st+"ら",w];
+    return [];
+  }
+  if(k=="i"){if(e=="る")out.push(st);out.push(st+JROW[e][0],w)}
+  else if(k=="a"){if(e=="る")out.push(st);if(e=="う")out.push(st+"あ");out.push(st+JROW[e][1],w)}
+  return out;
+}
+const JF={
+ masu:{lab:"～ます (สุภาพ)",k:"i",s:"ます",lv:5},
+ masen:{lab:"～ません (ไม่…)",k:"i",s:"ません",lv:5},
+ mashita:{lab:"～ました (…แล้ว)",k:"i",s:"ました",lv:5},
+ mashou:{lab:"～ましょう (…กันเถอะ)",k:"i",s:"ましょう",lv:5},
+ tai:{lab:"～たい (อยาก…)",k:"i",s:"たい",lv:5},
+ masenka:{lab:"～ませんか (ชวน: …ไหม)",k:"i",s:"ませんか",lv:5},
+ te:{lab:"รูป て",k:"te",s:"",lv:5},
+ ta:{lab:"รูป た (อดีต)",k:"ta",s:"",lv:5},
+ teimasu:{lab:"～ています (กำลัง…)",k:"te",s:"います",lv:5},
+ tekara:{lab:"～てから (…แล้วค่อย)",k:"te",s:"から",lv:5},
+ nai:{lab:"รูป ない (ปฏิเสธ)",k:"a",s:"ない",lv:5},
+ nakatta:{lab:"～なかった (ไม่ได้…)",k:"a",s:"なかった",lv:5},
+ naide:{lab:"～ないで (โดยไม่ / อย่า…)",k:"a",s:"ないで",lv:5},
+ pot:{lab:"รูปได้ (potential)",k:"pot",s:"",lv:4},
+ nakereba:{lab:"～なければなりません (ต้อง…)",k:"a",s:"なければなりません",lv:4},
+ nakutemo:{lab:"～なくてもいいです (ไม่ต้อง…ก็ได้)",k:"a",s:"なくてもいいです",lv:4},
+ tahou:{lab:"～たほうがいいです (ควร…)",k:"ta",s:"ほうがいいです",lv:4},
+ naihou:{lab:"～ないほうがいいです (ไม่ควร…)",k:"a",s:"ないほうがいいです",lv:4},
+ tekudasai:{lab:"～てください (ขอให้…)",k:"te",s:"ください",lv:5},
+ naidekudasai:{lab:"～ないでください (ขออย่า…)",k:"a",s:"ないでください",lv:5},
+ temoii:{lab:"～てもいいですか (ขออนุญาต)",k:"te",s:"もいいですか",lv:5},
+ tewaikenai:{lab:"～てはいけません (ห้าม…)",k:"te",s:"はいけません",lv:5}
+};
+const JSTATIVE=["masu","masen","mashita","te","ta","nai","nakatta","naide","teimasu","tekara","temoii","tewaikenai"];
+const JSET={
+ A:["masu","masen","mashita","mashou","tai","masenka"],
+ B:["te","ta","teimasu","tekara"],
+ C:["nai","nakatta","naide"],
+ D:["pot","nakereba","nakutemo","tahou","naihou"],
+ E:["tekudasai","naidekudasai","temoii","tewaikenai","masenka"]
+};
+JSET.V=[].concat(JSET.A,JSET.B,JSET.C,JSET.D,JSET.E).filter((x,i,a)=>a.indexOf(x)==i);
+const jallow=(v,id)=>!(id=="pot"&&v.f.includes("np"))&&!(v.f.includes("s")&&!JSTATIVE.includes(id));
+
+/* รูปได้ (potential) */
+function jpot(v){
+  const w=v.w;
+  if(v.kuru)return{c:"来{こ}られる",ws:["来{き}られる","来{く}られる","来{く}れる"]};
+  if(v.g==3){const s=w.slice(0,-2);return{c:s+"できる",ws:["される","せられる","しれる"].map(x=>s+x)}}
+  const st=w.slice(0,-1),e=w.slice(-1);
+  if(v.g==2)return{c:st+"られる",ws:[st+"える",st+"させる",st+"られた"]};
+  return{c:st+JROW[e][3]+"る",ws:[st+JROW[e][0]+"れる",st+JROW[e][1]+"られる",st+JROW[e][3]+"れる"]};
+}
+function jform(v,f){
+  if(f.k=="pot"){const p=jpot(v);return{c:p.c,ws:p.ws}}
+  const c=jb(v,f.k)+f.s;
+  const ws=jwrong(v,f.k).map(b=>b+f.s);
+  const others=["i","a","te","ta","u"].filter(k=>k!=f.k).map(k=>jb(v,k)+f.s);
+  return{c,ws:[...ws.slice(0,2),...sh(ws.slice(2)),...sh(others)]};
+}
+function jrule(v,f){
+  const g=v.g,k=f.k,e=v.w.slice(-1),sf=f.s?"+"+f.s:"";
+  if(k=="pot")return g==1?`กลุ่ม 1 · เปลี่ยน ${e} เป็นแถว え แล้วเติม る (${e} → ${JROW[e][3]}る)`:g==2?"กลุ่ม 2 · ตัด る แล้วเติม られる":v.kuru?"กลุ่ม 3 · 来る → 来られる (こられる)":"กลุ่ม 3 · する → できる";
+  if(v.kuru)return `กลุ่ม 3 · 来る ผันไม่ปกติ: ${k=="a"?"こ (こない)":k=="u"?"くる":"き (きます・きて・きた)"}`;
+  if(g==3)return "กลุ่ม 3 · する ผันเป็น し"+(k=="te"?"て":k=="ta"?"た":k=="a"||k=="i"?" (します・しない)":"");
+  if(g==2)return `กลุ่ม 2 · ตัด る${k=="te"?" เติม て":k=="ta"?" เติม た":""}${sf}`;
+  if(k=="te"||k=="ta"){
+    if(v.f.includes("iku"))return "กลุ่ม 1 · 行く เป็นข้อยกเว้น: 行って / 行った (ไม่ใช่ いて)";
+    const t={"う":"う・つ・る → って/った","つ":"う・つ・る → って/った","る":"う・つ・る → って/った","む":"む・ぶ・ぬ → んで/んだ","ぶ":"む・ぶ・ぬ → んで/んだ","ぬ":"む・ぶ・ぬ → んで/んだ","く":"く → いて/いた","ぐ":"ぐ → いで/いだ","す":"す → して/した"}[e];
+    return `กลุ่ม 1 · ${t}${e=="る"?" (帰る・入る・走る・知る・切る เป็นกลุ่ม 1 แม้ลงท้าย る)":""}`;
+  }
+  const r=JROW[e][JKI[k]];
+  return `กลุ่ม 1 · ${e} → ${r} (แถว ${k=="i"?"い":"あ"})${k=="a"&&e=="う"?" ข้อยกเว้น: う → わ (買わない)":""}${e=="る"&&k!="u"?" · 帰る・入る・走る・知る เป็นกลุ่ม 1":""}`;
+}
+const JSP=(t)=>`<span class="sub" style="display:block;text-align:center;margin:2px 0 0">${t}</span>`;
+function jvq(v,f){
+  const x=jform(v,f),seen=new Set([x.c]),w=[];
+  for(const s of x.ws){if(!seen.has(s)){seen.add(s);w.push(s)}if(w.length==3)break}
+  const o=sh([x.c,...w]);
+  return{t:"j",lv:f.lv,p:`<span class="big">${v.w}</span>${JSP(v.t+" · เปลี่ยนเป็น "+f.lab)}`,o,a:o.indexOf(x.c),e:`${v.w} (${JG[v.g]}) → ${x.c} · ${jrule(v,f)}`};
+}
+function jvqs(ids,n){
+  const out=[],vs=sh(jv);let i=0;
+  while(out.length<n&&i<vs.length*3){
+    const v=vs[i++%vs.length],ok=ids.filter(id=>jallow(v,id));
+    if(ok.length)out.push(jvq(v,JF[ok[Math.random()*ok.length|0]]));
+  }
+  return out;
+}
+
+/* ===== คำคุณศัพท์ ===== */
+const JARAW=`高{たか}い|แพง / สูง|i|5
+安{やす}い|ถูก|i|5
+大{おお}きい|ใหญ่|i|5
+小{ちい}さい|เล็ก|i|5
+新{あたら}しい|ใหม่|i|5
+古{ふる}い|เก่า|i|5
+暑{あつ}い|ร้อน (อากาศ)|i|5
+寒{さむ}い|หนาว|i|5
+忙{いそが}しい|ยุ่ง|i|5
+楽{たの}しい|สนุก|i|5
+難{むずか}しい|ยาก|i|5
+おいしい|อร่อย|i|5
+面白{おもしろ}い|น่าสนใจ / ตลก|i|5
+長{なが}い|ยาว|i|5
+短{みじか}い|สั้น|i|5
+近{ちか}い|ใกล้|i|5
+遠{とお}い|ไกล|i|5
+早{はや}い|เร็ว (เวลา) / เช้า|i|5
+多{おお}い|มาก|i|5
+少{すく}ない|น้อย|i|5
+重{おも}い|หนัก|i|5
+軽{かる}い|เบา|i|5
+悪{わる}い|ไม่ดี / แย่|i|5
+痛{いた}い|เจ็บ|i|5
+広{ひろ}い|กว้าง|i|5
+狭{せま}い|แคบ|i|5
+暗{くら}い|มืด|i|5
+明{あか}るい|สว่าง|i|5
+強{つよ}い|แข็งแรง / เก่ง|i|5
+甘{あま}い|หวาน|i|5
+辛{から}い|เผ็ด|i|5
+眠{ねむ}い|ง่วง|i|5
+うるさい|เสียงดัง / น่ารำคาญ|i|5
+弱{よわ}い|อ่อนแอ|i|4
+危{あぶ}ない|อันตราย|i|4
+優{やさ}しい|ใจดี|i|4
+厳{きび}しい|เข้มงวด|i|4
+恥{は}ずかしい|น่าอาย|i|4
+欲{ほ}しい|อยากได้|i|4
+いい|ดี|ii|5
+かっこいい|เท่|ii|4
+静{しず}か|เงียบสงบ|na|5|a
+きれい|สวย / สะอาด|na|5|a
+有名{ゆうめい}|มีชื่อเสียง|na|5
+元気{げんき}|แข็งแรง / สบายดี|na|5|a
+親切{しんせつ}|ใจดี / เป็นมิตร|na|5|a
+便利{べんり}|สะดวก|na|5
+好{す}き|ชอบ|na|5
+嫌{きら}い|ไม่ชอบ / เกลียด|na|5
+上手{じょうず}|เก่ง|na|5|a
+下手{へた}|ไม่เก่ง|na|5|a
+大変{たいへん}|ลำบาก / หนัก|na|5
+大丈夫{だいじょうぶ}|ไม่เป็นไร / ปลอดภัย|na|5
+暇{ひま}|ว่าง|na|5
+にぎやか|คึกคัก|na|5
+簡単{かんたん}|ง่าย|na|4|a
+大切{たいせつ}|สำคัญ / ทะนุถนอม|na|4|a
+必要{ひつよう}|จำเป็น|na|4
+自由{じゆう}|อิสระ|na|4|a
+安全{あんぜん}|ปลอดภัย|na|4
+特別{とくべつ}|พิเศษ|na|4|a
+得意{とくい}|ถนัด|na|4
+苦手{にがて}|ไม่ถนัด|na|4
+不便{ふべん}|ไม่สะดวก|na|4
+真面目{まじめ}|จริงจัง / ขยัน|na|4|a
+立派{りっぱ}|ยอดเยี่ยม|na|4`;
+const ja=JARAW.split("\n").map(l=>{const a=l.split("|");return{w:a[0],t:a[1],ty:a[2],lv:+a[3],a:a[4]=="a"}});
+const JNOUN=["町{まち}","人{ひと}","部屋{へや}","店{みせ}","所{ところ}"];
+const JAF=[
+ {id:"neg",lab:"ปฏิเสธ (ไม่…)"},{id:"past",lab:"อดีต (…แล้ว / เคย…)"},{id:"pastneg",lab:"อดีตปฏิเสธ (ไม่ได้…)"},
+ {id:"te",lab:"รูป て (เชื่อมประโยค)"},{id:"adv",lab:"ขยายกริยา (…อย่าง…)"},{id:"nari",lab:"กลายเป็น… (～なる)"},{id:"mod",lab:"ขยายคำนาม"}
+];
+function jaform(a,id,n){
+  const w=a.w;
+  if(a.ty=="na"){
+    const m={neg:[w+"じゃない",[w+"くない",w+"ない",w+"なじゃない",w+"いじゃない"]],
+      past:[w+"だった",[w+"かった",w+"なだった",w+"った",w+"くだった"]],
+      pastneg:[w+"じゃなかった",[w+"くなかった",w+"なかった",w+"じゃないだった",w+"じゃなくだった"]],
+      te:[w+"で",[w+"くて",w+"て",w+"なで",w+"だで"]],
+      adv:[w+"に",[w+"く",w+"で",w+"な",w+"だ"]],
+      nari:[w+"になる",[w+"くなる",w+"なになる",w+"でなる",w+"なる"]],
+      mod:[w+"な"+n,[w+n,w+"い"+n,w+"だ"+n,w+"で"+n]]};
+    return{c:m[id][0],ws:m[id][1]};
+  }
+  const nv=w.slice(0,-1),st=a.ty=="ii"?w.slice(0,-2)+"よ":nv;
+  const m={neg:[st+"くない",[nv+"くない",w+"じゃない",st+"じゃない",w+"くない",w+"ない"]],
+    past:[st+"かった",[nv+"かった",w+"だった",st+"だった",w+"かった",st+"った"]],
+    pastneg:[st+"くなかった",[nv+"くなかった",st+"じゃなかった",w+"じゃなかった",w+"くなかった",st+"くないだった"]],
+    te:[st+"くて",[nv+"くて",w+"で",st+"で",w+"くて",st+"くで"]],
+    adv:[st+"く",[nv+"く",st+"に",w+"に",w+"く",st+"で"]],
+    nari:[st+"くなる",[nv+"くなる",st+"になる",w+"になる",w+"くなる",st+"なる"]],
+    mod:[w+n,[nv+"な"+n,nv+"く"+n,nv+"だ"+n,w+"な"+n]]};
+  let ws=m[id][1];if(a.ty=="ii"&&id!="mod")ws=ws.filter(x=>!x.startsWith(st));
+  return{c:m[id][0],ws};
+}
+function jarule(a,id){
+  const na=a.ty=="na",x=a.w.slice(-1)=="い"&&na;
+  const I={neg:"ตัด い เติม くない",past:"ตัด い เติม かった",pastneg:"ตัด い เติม くなかった",te:"ตัด い เติม くて",adv:"ตัด い เติม く",nari:"ตัด い เติม くなる",mod:"い-adj ขยายคำนามได้ตรงๆ ไม่ต้องมี な"};
+  const N={neg:"+ じゃない",past:"+ だった",pastneg:"+ じゃなかった",te:"+ で",adv:"+ に",nari:"+ になる",mod:"+ な แล้วตามด้วยคำนาม"};
+  if(na)return `な-adj ${N[id]}${x?" · "+plain(a.w)+" ลงท้าย い แต่เป็น な-adj":""}`;
+  return `い-adj ${I[id]}${a.ty=="ii"&&id!="mod"?" · いい เป็นข้อยกเว้น: ใช้ よ แทน い (よくない・よかった・よくて・よく)":""}`;
+}
+function jaq(a,id){
+  const f=JAF.find(x=>x.id==id),n=JNOUN[Math.random()*JNOUN.length|0],x=jaform(a,id,n);
+  const seen=new Set([x.c]),w=[];
+  for(const s of x.ws){if(!seen.has(s)){seen.add(s);w.push(s)}if(w.length==3)break}
+  const o=sh([x.c,...w]);
+  return{t:"j",lv:a.lv,p:`<span class="big">${a.w}</span>${JSP(a.t+" · "+f.lab+(id=="mod"?` 「${n}」`:""))}`,o,a:o.indexOf(x.c),e:`${a.w} → ${x.c} · ${jarule(a,id)}`};
+}
+function jaqs(types,n){
+  const out=[],as=sh(ja.filter(a=>types.includes(a.ty=="ii"?"i":a.ty)));let i=0;
+  while(out.length<n&&i<as.length*3){
+    const a=as[i++%as.length],ids=JAF.map(f=>f.id).filter(id=>id!="adv"||a.ty!="na"||a.a);
+    out.push(jaq(a,ids[Math.random()*ids.length|0]));
+  }
+  return out;
+}
+
+/* ===== รูปขอร้อง/อนุญาต แบบสถานการณ์ ===== */
+const JS=[
+["ขอให้พนักงานรอสักครู่","ちょっと待{ま}ってください。",["ちょっと待{ま}たないでください。","ちょっと待{ま}ちください。","ちょっと待{ま}ってもいいですか。"],"ขอให้ทำ = ～てください (待つ → 待って)",5],
+["ขอไม่ให้อีกฝ่ายถ่ายรูปที่นี่ (สุภาพ)","ここで写真{しゃしん}を撮{と}らないでください。",["ここで写真{しゃしん}を撮{と}ってください。","ここで写真{しゃしん}を撮{と}りないでください。","ここで写真{しゃしん}を撮{と}ってはいけますか。"],"ขอไม่ให้ทำ = ～ないでください (撮る → 撮らない)",5],
+["ขออนุญาตนั่งที่นี่","ここに座{すわ}ってもいいですか。",["ここに座{すわ}ってください。","ここに座{すわ}りたいですか。","ここに座{すわ}らなければなりませんか。"],"ขออนุญาต = ～てもいいですか (座る → 座って)",5],
+["ป้ายห้ามเข้า","入{はい}ってはいけません。",["入{はい}ってもいいです。","入{はい}るはいけません。","入{はい}らないてはいけません。"],"ห้ามทำ = ～てはいけません (入る → 入って)",5],
+["ชวนเพื่อนไปกินข้าวด้วยกัน (ถามว่าสนใจไหม)","いっしょに食{た}べませんか。",["いっしょに食{た}べてください。","いっしょに食{た}べませんでしたか。","いっしょに食{た}べるませんか。"],"ชวน = ～ませんか (ます-stem + ませんか)",5],
+["พูดว่า “เอาละ ไปด้วยกันเถอะ”","いっしょに行{い}きましょう。",["いっしょに行{い}ってください。","いっしょに行{い}きません。","いっしょに行{い}きましたか。"],"…กันเถอะ = ～ましょう",5],
+["เสนอว่า “ให้ฉันช่วยถือกระเป๋าให้ไหม”","荷物{にもつ}を持{も}ちましょうか。",["荷物{にもつ}を持{も}ってください。","荷物{にもつ}を持{も}ちませんか。","荷物{にもつ}を持{も}たなければなりませんか。"],"เสนอช่วย = ～ましょうか (ฉันจะ…ให้ไหม)",5],
+["บอกว่าอยากกินราเม็ง","ラーメンが食{た}べたいです。",["ラーメンを食{た}べてください。","ラーメンが食{た}べませんです。","ラーメンが食{た}べるたいです。"],"อยาก… = ます-stem + たいです",5],
+["ขอให้เขียนที่อยู่ตรงนี้","ここに住所{じゅうしょ}を書{か}いてください。",["ここに住所{じゅうしょ}を書{か}ってください。","ここに住所{じゅうしょ}を書{か}きてください。","ここに住所{じゅうしょ}を書{か}いでください。"],"書く → 書いて (く → いて)",5],
+["ขอให้ช่วยเรียกแท็กซี่","タクシーを呼{よ}んでください。",["タクシーを呼{よ}ってください。","タクシーを呼{よ}いてください。","タクシーを呼{よ}びてください。"],"呼ぶ → 呼んで (ぶ → んで)",5],
+["ขอให้พูดช้าลงหน่อย","もう少{すこ}しゆっくり話{はな}してください。",["もう少{すこ}しゆっくり話{はな}さないでください。","もう少{すこ}しゆっくり話{はな}りください。","もう少{すこ}しゆっくり話{はな}しでください。"],"話す → 話して (す → して)",5],
+["ขอให้พูดอีกครั้ง (ฟังไม่ทัน)","もう一度{いちど}言{い}ってください。",["もう一度{いちど}言{い}いてください。","もう一度{いちど}言{い}んでください。","もう一度{いちど}言{い}ってはいけません。"],"言う → 言って (う → って)",5],
+["ขอยืมปากกา (ขอให้อีกฝ่ายให้ยืม)","ペンを貸{か}してください。",["ペンを貸{か}ってください。","ペンを貸{か}いてください。","ペンを借{か}りてください。"],"貸す (ให้ยืม) → 貸して · 借りる (ยืม) คนละคำ",5],
+["ขออนุญาตถ่ายรูปในพิพิธภัณฑ์","写真{しゃしん}を撮{と}ってもいいですか。",["写真{しゃしん}を撮{と}らなければなりませんか。","写真{しゃしん}を撮{と}るもいいですか。","写真{しゃしん}を撮{と}りもいいですか。"],"ขออนุญาต = て-form + もいいですか",5],
+["ขออนุญาตเปิดหน้าต่าง","窓{まど}を開{あ}けてもいいですか。",["窓{まど}を開{あ}けってもいいですか。","窓{まど}を開{あ}けるてもいいですか。","窓{まど}を開{あ}けませんてもいいですか。"],"開ける เป็นกลุ่ม 2 → ตัด る + て = 開けて",5],
+["เตือนเพื่อนอย่าลืมของ","忘{わす}れ物{もの}をしないでください。",["忘{わす}れ物{もの}をしてください。","忘{わす}れ物{もの}をしくないでください。","忘{わす}れ物{もの}をしなくてください。"],"する → しない + でください",5],
+["ป้ายห้ามสูบบุหรี่","ここでたばこを吸{す}ってはいけません。",["ここでたばこを吸{す}いてはいけません。","ここでたばこを吸{す}んではいけません。","ここでたばこを吸{す}うてはいけません。"],"吸う → 吸って (う → って) + はいけません",5],
+["บอกว่ากำลังรออยู่หน้าสถานี","駅{えき}の前{まえ}で待{ま}っています。",["駅{えき}の前{まえ}で待{ま}っていません。","駅{えき}の前{まえ}で待{ま}ちています。","駅{えき}の前{まえ}で待{ま}たています。"],"กำลัง… = て-form + います",5],
+["ถามอีกฝ่ายว่าอยากลงแช่ออนเซ็นไหม","温泉{おんせん}に入{はい}りたいですか。",["温泉{おんせん}に入{はい}るたいですか。","温泉{おんせん}に入{はい}ってたいですか。","温泉{おんせん}に入{はい}りますたいですか。"],"อยาก… = ます-stem + たい",5],
+["บอกว่าต้องถอดรองเท้า (เป็นกฎ)","靴{くつ}を脱{ぬ}がなければなりません。",["靴{くつ}を脱{ぬ}がなくてもいいです。","靴{くつ}を脱{ぬ}いではいけません。","靴{くつ}を脱{ぬ}ぎなければなりません。"],"ต้อง… = ない-form (ตัด い) + ければなりません",4],
+["บอกว่าไม่ต้องรีบก็ได้","急{いそ}がなくてもいいです。",["急{いそ}いではいけません。","急{いそ}ぎなくてもいいです。","急{いそ}がなければなりません。"],"ไม่ต้อง…ก็ได้ = ない-form (ตัด い) + くてもいいです",4],
+["บอกว่าไม่ต้องถอดรองเท้าก็ได้","靴{くつ}を脱{ぬ}がなくてもいいです。",["靴{くつ}を脱{ぬ}ぎなくてもいいです。","靴{くつ}を脱{ぬ}がないくてもいいです。","靴{くつ}を脱{ぬ}いなくてもいいです。"],"脱ぐ → 脱がない → 脱がなくても",4],
+["ขอให้เพื่อนช่วยปิดหน้าต่าง (ไม่ทางการแต่สุภาพ)","窓{まど}を閉{し}めてくれませんか。",["窓{まど}を閉{し}めくれませんか。","窓{まど}を閉{し}めてあげませんか。","窓{まど}を閉{し}めないでくれませんか。"],"ขอให้ช่วย = ～てくれませんか",4],
+["ขอให้คนแปลกหน้าช่วยถ่ายรูป (สุภาพมาก)","写真{しゃしん}を撮{と}っていただけませんか。",["写真{しゃしん}を撮{と}りいただけませんか。","写真{しゃしん}を撮{と}ってさしあげませんか。","写真{しゃしん}を撮{と}っていたくださいませんか。"],"สุภาพมาก = ～ていただけませんか (สุภาพกว่า ～てくれませんか)",4],
+["ถามพนักงานว่าจ่ายด้วยบัตรได้ไหม","カードで払{はら}えますか。",["カードで払{はら}いますか。","カードで払{はら}うますか。","カードで払{はら}ってください。"],"ได้ = รูป potential (払う → 払える)",4],
+["แนะนำเพื่อนที่เหนื่อยว่า “ควรนอนเร็วๆ”","早{はや}く寝{ね}たほうがいいです。",["早{はや}く寝{ね}ないほうがいいです。","早{はや}く寝{ね}てほうがいいです。","早{はや}く寝{ね}ほうがいいです。"],"ควร… = た-form + ほうがいいです",4],
+["แนะนำว่า “ไม่ควรกินมากเกินไป”","食{た}べすぎないほうがいいです。",["食{た}べすぎたほうがいいです。","食{た}べすぎてほうがいいです。","食{た}べすぎないがいいです。"],"ไม่ควร… = ない-form + ほうがいいです",4]
+];
+function jsqs(n){return sh(JS).slice(0,n).map(s=>{const o=sh([s[1],...s[2]]);return{t:"j",lv:s[4],p:`สถานการณ์: ${s[0]}`,o,a:o.indexOf(s[1]),e:`${s[1]} · ${s[3]}`}})}
+
+/* ===== เมนู ===== */
+const JLAB={A:"ます・ましょう・たい",B:"รูป て・た",C:"รูป ない",D:"ได้・ต้อง・ควร (N4)",E:"ขอร้อง・อนุญาต・ห้าม",V:"กริยา: ผสมทุกรูป",AI:"คำคุณศัพท์ い",AN:"คำคุณศัพท์ な",AM:"คำคุณศัพท์ い+な ผสม",S:"เลือกประโยคตามสถานการณ์",mix:"ผสมทุกอย่าง"};
+let jlast="mix";
+function jq(id){
+  if(JSET[id])return jvqs(JSET[id],10);
+  if(id=="AI")return jaqs(["i"],10);
+  if(id=="AN")return jaqs(["na"],10);
+  if(id=="AM")return jaqs(["i","na"],10);
+  if(id=="S")return jsqs(10);
+  return sh([...jvqs(JSET.V,6),...jaqs(["i","na"],2),...jsqs(2)]);
+}
+const jhead=id=>`<div class="sub"><b>ผันคำ · ${JLAB[id]||""}</b></div>`;
+function jmenu(){
+  const it=(id,d)=>`<button data-j="${id}">${JLAB[id]}<span class="sub" style="display:block;margin:2px 0 0">${d}</span></button>`;
+  M.innerHTML=`<div class="sub">เลือกชุดฝึก (ครั้งละ 10 ข้อ) · ข้อที่ผิดจะเข้าแท็บ “ทวน” อัตโนมัติ</div>
+<div class="sub"><b>คำกริยา</b></div><div class="list">${it("A","ます ません ました ましょう たい ませんか")}${it("B","て た ています てから")}${it("C","ない なかった ないで")}${it("D","ได้ ต้อง ไม่ต้อง ควร / ไม่ควร")}${it("E","てください ないでください てもいいですか てはいけません")}${it("V","สุ่มทุกรูปจากทุกชุด")}</div>
+<div class="sub"><b>คำคุณศัพท์</b></div><div class="list">${it("AI","高い → 高くない 高かった 高くて … และ いい → よくない")}${it("AN","静か → 静かじゃない 静かだった 静かで 静かに …")}${it("AM","ต้องจำแนกเองว่า い หรือ な (เช่น きれい เป็น な)")}</div>
+<div class="sub"><b>ใช้ในสถานการณ์จริง</b></div><div class="list">${it("S","ขอร้อง ขออนุญาต ห้าม ชวน เสนอช่วย")}${it("mix","กริยา + คำคุณศัพท์ + สถานการณ์")}</div>
+<div class="list"><button id="jc">สรุปกฎการผัน (ดูได้ทุกเมื่อ)</button></div>`;
+  M.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{jlast=b.dataset.j;mode="q";go()});
+  $("#jc").onclick=jcheat;kb={};
+}
+function jcheat(){
+  const rows=Object.keys(JROW).map(e=>{const r=JROW[e],t=JTE[e];return `<tr><td>${e}</td><td>${r[1]}</td><td>${r[0]}</td><td>${t[0]}</td><td>${t[1]}</td><td>${r[3]}</td></tr>`}).join("");
+  const rq=[["～てください","ขอให้ทำ","書{か}いてください"],["～ないでください","ขออย่าทำ","撮{と}らないでください"],["～てもいいですか","ขออนุญาต","座{すわ}ってもいいですか"],["～てはいけません","ห้ามทำ","吸{す}ってはいけません"],["～ませんか","ชวน","食{た}べませんか"],["～ましょう","…กันเถอะ","行{い}きましょう"],["～ましょうか","เสนอช่วย","持{も}ちましょうか"],["～たいです","อยาก…","飲{の}みたいです"],["～ています","กำลัง… / สภาพ","待{ま}っています"],["～てから","…แล้วค่อย","食{た}べてから"],["～なければなりません (N4)","ต้อง…","脱{ぬ}がなければなりません"],["～なくてもいいです (N4)","ไม่ต้อง…ก็ได้","急{いそ}がなくてもいいです"],["～たほうがいいです (N4)","ควร…","寝{ね}たほうがいいです"],["～ないほうがいいです (N4)","ไม่ควร…","食{た}べすぎないほうがいいです"],["～てくれませんか (N4)","ช่วย…ให้หน่อย (กันเอง)","閉{し}めてくれませんか"],["～ていただけませんか (N4)","ช่วย…ให้หน่อย (สุภาพมาก)","撮{と}っていただけませんか"]].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join("");
+  const h=`<div class="q ch"><details open><summary>1. จำแนกกลุ่มคำกริยา</summary>
+<p><b>กลุ่ม 1</b> (五段): ลงท้าย う く ぐ す つ ぬ ぶ む る — เปลี่ยนตัวท้ายตามแถวเสียง เช่น 飲{の}む → 飲{の}みます</p>
+<p><b>กลุ่ม 2</b> (一段): ลงท้าย る และเสียงก่อน る เป็นแถว い/え เช่น 食{た}べる 見{み}る 起{お}きる → ตัด る</p>
+<p><b>กลุ่ม 3</b>: する 来{く}る เท่านั้น (รวม 勉強{べんきょう}する ฯลฯ)</p>
+<p><b>ระวัง</b> กลุ่ม 1 ที่หน้าตาเหมือนกลุ่ม 2: 帰{かえ}る 入{はい}る 走{はし}る 切{き}る 知{し}る 売{う}る 要{い}る 減{へ}る → ผันแบบกลุ่ม 1 (帰って ไม่ใช่ 帰て)</p></details>
+<details open><summary>2. กลุ่ม 1: ตารางตามตัวท้าย</summary>
+<table><tr><th>ท้าย</th><th>ます<br>ฯลฯ</th><th>ない</th><th>て</th><th>た</th><th>ได้</th></tr>${rows}</table>
+<p>ข้อยกเว้น: 行{い}く → 行{い}って / 行{い}った · ない-form ของ う: 買{か}う → 買{か}わない (う → わ)</p></details>
+<details open><summary>3. กลุ่ม 2 และ กลุ่ม 3</summary>
+<table><tr><th></th><th>ます</th><th>ない</th><th>て</th><th>た</th><th>ได้</th></tr>
+<tr><td>食{た}べる</td><td>食{た}べます</td><td>食{た}べない</td><td>食{た}べて</td><td>食{た}べた</td><td>食{た}べられる</td></tr>
+<tr><td>する</td><td>します</td><td>しない</td><td>して</td><td>した</td><td>できる</td></tr>
+<tr><td>来{く}る</td><td>来{き}ます</td><td>来{こ}ない</td><td>来{き}て</td><td>来{き}た</td><td>来{こ}られる</td></tr></table></details>
+<details><summary>4. รูปขอร้อง / อนุญาต / ชวน ที่ใช้บ่อย</summary>
+<table><tr><th>รูป</th><th>ใช้เมื่อ</th><th>ตัวอย่าง</th></tr>${rq}</table>
+<p>ต่อกับ: て-form (ください もいいですか はいけません います から) · ない-form (ないでください なければ なくても) · ます-stem (ませんか ましょう たい) · た-form (たほうが)</p></details>
+<details open><summary>5. คำคุณศัพท์ い</summary>
+<table><tr><th>รูป</th><th>วิธีผัน</th><th>高{たか}い</th></tr>
+<tr><td>ปฏิเสธ</td><td>ตัด い + くない</td><td>高{たか}くない</td></tr>
+<tr><td>อดีต</td><td>ตัด い + かった</td><td>高{たか}かった</td></tr>
+<tr><td>อดีตปฏิเสธ</td><td>ตัด い + くなかった</td><td>高{たか}くなかった</td></tr>
+<tr><td>て-form</td><td>ตัด い + くて</td><td>高{たか}くて</td></tr>
+<tr><td>ขยายกริยา</td><td>ตัด い + く</td><td>高{たか}く</td></tr>
+<tr><td>กลายเป็น</td><td>ตัด い + くなる</td><td>高{たか}くなる</td></tr>
+<tr><td>ขยายคำนาม</td><td>ใช้ตรงๆ</td><td>高{たか}い人{ひと}</td></tr></table>
+<p><b>ข้อยกเว้น</b> いい → よくない よかった よくて よく (かっこいい → かっこよくない ก็เหมือนกัน)</p></details>
+<details open><summary>6. คำคุณศัพท์ な</summary>
+<table><tr><th>รูป</th><th>วิธีผัน</th><th>静{しず}か</th></tr>
+<tr><td>ปฏิเสธ</td><td>+ じゃない</td><td>静{しず}かじゃない</td></tr>
+<tr><td>อดีต</td><td>+ だった</td><td>静{しず}かだった</td></tr>
+<tr><td>อดีตปฏิเสธ</td><td>+ じゃなかった</td><td>静{しず}かじゃなかった</td></tr>
+<tr><td>て-form</td><td>+ で</td><td>静{しず}かで</td></tr>
+<tr><td>ขยายกริยา</td><td>+ に</td><td>静{しず}かに</td></tr>
+<tr><td>กลายเป็น</td><td>+ になる</td><td>静{しず}かになる</td></tr>
+<tr><td>ขยายคำนาม</td><td>+ な + คำนาม</td><td>静{しず}かな町{まち}</td></tr></table>
+<p><b>ระวัง</b> きれい และ 嫌{きら}い ลงท้ายเสียง い แต่เป็น な-adj → きれいじゃない (ไม่ใช่ きれくない) · สุภาพ: ～です / ～じゃありません / ～でした</p></details></div>
+<button class="go alt" id="jb">กลับ</button>`.replace(/\n/g,"");
+  M.innerHTML=rb(h);
+  $("#jb").onclick=jmenu;kb={};
+}
+
+const T=[["t","วันนี้"],["v","คำศัพท์"],["k","คันจิ"],["g","ไวยากรณ์"],["j","ผันคำ"],["r","อ่าน"],["l","ฟัง"],["n","เลข"],["m","ทวน"]];
 function renderNav(){
   $("#nav").innerHTML=T.map(([k,n])=>`<button class="${k==tab?"on":""}" data-t="${k}">${n}${k=="m"&&S.mist.length?" ("+S.mist.length+")":""}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;mode="f";extra=false;go()});
@@ -517,7 +950,7 @@ function renderNav(){
 const CATN={T:"เดินทางและถามทาง",H:"ที่พัก",R:"ร้านอาหาร",S:"ช้อปปิ้ง",E:"สุขภาพและเหตุฉุกเฉิน",G:"บทสนทนาทั่วไป"};
 const dueN=(list,key)=>list.filter(x=>{const r=S.box[key+x[0]];return r&&r.d<=day0()}).length;
 function start(k){
-  mode=k=="c"?"f":"q";extra=false;
+  mode=k=="c"?"f":"q";extra=false;if(k=="j")jlast="mix";
   tab=k=="c"?(dueN(K,"k")>dueN(V,"v")?"k":"v"):k;
   go();
 }
@@ -551,6 +984,7 @@ function go(){
   else if(tab=="r")reading();
   else if(tab=="l")quiz(lq());
   else if(tab=="n")quiz(nq());
+  else if(tab=="j")mode=="q"?quiz(jq(jlast),jhead(jlast)):jmenu();
   else if(S.mist.length)quiz(sh(S.mist).slice(0,10),"",true);
   else M.innerHTML=`<div class="q ctr">ยังไม่มีข้อที่ผิด<br><span class="sub">ข้อที่ตอบผิดในทุกหมวดจะถูกเก็บไว้ที่นี่ และหายไปเมื่อตอบถูกในหน้านี้</span></div>`;
   stat();
