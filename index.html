@@ -374,7 +374,7 @@ const RATE=()=>S.rate||0.9;
 let sayT=0;
 function say(t,slow){t=plain(t);
   try{
-    speechSynthesis.cancel();
+    if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
     const my=++sayT;
     const v=bestV(),r=RATE()*(slow?.7:1);
     const go=()=>{
@@ -383,10 +383,10 @@ function say(t,slow){t=plain(t);
       String(t).split(/[\n|]/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
         if(/^[A-B][：:]/.test(line))b=/^B/.test(line);
         const u=new SpeechSynthesisUtterance(line.replace(/^[A-B][：:]\s*/,"").replace(/[　]+/g,""));
-        u.lang="ja-JP";u.rate=r;u.pitch=b?1.12:1;if(v)u.voice=v;speechSynthesis.speak(u);
+        u.lang="ja-JP";u.rate=r;u.pitch=b?1.12:1;if(v)u.voice=v;(window._su=window._su||[]).push(u);if(window._su.length>20)window._su.shift();speechSynthesis.speak(u);
       });
     };
-    setTimeout(go,120);
+    setTimeout(go,200);
   }catch(e){}
 }
 function vsUI(){
@@ -447,7 +447,7 @@ addEventListener("keydown",e=>{
 });
 
 function flash(list,key){
-  try{speechSynthesis.cancel();sayT++}catch(e){}
+  try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();sayT++}catch(e){}
   const t=day0(),rec=x=>S.box[key+x[0]];
   const due=list.filter(x=>rec(x)&&rec(x).d<=t),fresh=list.filter(x=>!rec(x)),mas=list.filter(x=>rec(x)&&rec(x).b>=4).length;
   const dueE=due.filter(x=>!((cool[key+x[0]]||0)>sess));
