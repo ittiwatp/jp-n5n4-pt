@@ -371,16 +371,22 @@ const jaV=()=>{try{return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.la
 const vScore=v=>/kyoko/i.test(v.name)&&/enhanced|premium/i.test(v.name)?5:/natural|neural|online|premium|enhanced|siri/i.test(v.name)?3:/nanami|keita|kyoko|otoya|o-ren|google|haruka|ayumi/i.test(v.name)?2:1;
 const bestV=()=>{const l=jaV();return l.find(v=>v.name===S.voice)||[...l].sort((a,b)=>vScore(b)-vScore(a))[0]};
 const RATE=()=>S.rate||0.9;
+let sayT=0;
 function say(t,slow){t=plain(t);
   try{
     speechSynthesis.cancel();
+    const my=++sayT;
     const v=bestV(),r=RATE()*(slow?.7:1);
-    let b=false;
-    String(t).split(/[\n|]/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
-      if(/^[A-B][：:]/.test(line))b=/^B/.test(line);
-      const u=new SpeechSynthesisUtterance(line.replace(/^[A-B][：:]\s*/,"").replace(/[　]+/g,""));
-      u.lang="ja-JP";u.rate=r;u.pitch=b?1.12:1;if(v)u.voice=v;speechSynthesis.speak(u);
-    });
+    const go=()=>{
+      if(my!==sayT)return;
+      let b=false;
+      String(t).split(/[\n|]/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
+        if(/^[A-B][：:]/.test(line))b=/^B/.test(line);
+        const u=new SpeechSynthesisUtterance(line.replace(/^[A-B][：:]\s*/,"").replace(/[　]+/g,""));
+        u.lang="ja-JP";u.rate=r;u.pitch=b?1.12:1;if(v)u.voice=v;speechSynthesis.speak(u);
+      });
+    };
+    setTimeout(go,120);
   }catch(e){}
 }
 function vsUI(){
@@ -441,6 +447,7 @@ addEventListener("keydown",e=>{
 });
 
 function flash(list,key){
+  try{speechSynthesis.cancel();sayT++}catch(e){}
   const t=day0(),rec=x=>S.box[key+x[0]];
   const due=list.filter(x=>rec(x)&&rec(x).d<=t),fresh=list.filter(x=>!rec(x)),mas=list.filter(x=>rec(x)&&rec(x).b>=4).length;
   const dueE=due.filter(x=>!((cool[key+x[0]]||0)>sess));
