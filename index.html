@@ -462,7 +462,7 @@ function flash(list,key){
   if(pool.length>1)pool=pool.filter(x=>key+x[0]!=last);
   const c=pool[Math.random()*pool.length|0],id=key+c[0];last=id;
   M.innerHTML=`<div class="sub">ค้างทบทวน <b>${due.length}</b> · ใหม่ ${fresh.length} · แม่นแล้ว ${mas} / ${list.length}<span class="kbh"><br>Space = ดูคำตอบ · 1 = ยังไม่แน่น · 2 = จำได้</span></div><button class="card" id="cd">${tagL(lvOf(key,c[0]))}<span class="jp">${fr(c[0],c[1],key=="v")}</span></button><div class="row"><button id="sp">ฟังเสียง</button><button id="no">ยังไม่แน่น</button><button id="yes" class="ok">จำได้</button></div>`;
-  const s1=()=>say(c[3]||c[1]);
+  const s1=()=>{const tx=c[3]||c[1];say(tx);const vv=bestV();toast("กำลังอ่าน: "+plain(tx)+" · เสียง: "+(vv?vv.name:"ค่าเริ่มต้นของเครื่อง"))};
   const flip=()=>{$("#cd").innerHTML=`${tagL(lvOf(key,c[0]))}<span class="jp">${fr(c[0],c[1],key=="v")}</span><span class="back">${key=="v"&&c[1]!==c[0]?"":`<b>${c[1]}</b>`}${c[2]}${c[3]?`<br>ตัวอย่าง: ${c[3]}`:""}</span>`;s1()};
   const mark=g=>{const r=S.box[id]||{b:0,d:t};r.b=g?Math.min(5,r.b+1):1;r.d=g?t+INT[r.b]:t;S.box[id]=r;if(!g)cool[id]=sess+Math.min(11,list.length);sess++;tick("c");save();stat();flash(list,key)};
   $("#cd").onclick=flip;$("#sp").onclick=s1;$("#no").onclick=()=>mark(0);$("#yes").onclick=()=>mark(1);
